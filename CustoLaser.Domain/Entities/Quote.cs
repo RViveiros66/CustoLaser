@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace CustoLaser.Domain.Entities
 {
-    public class Orcamento
+    public class Quote
     {
         public int Id { get; private set; }
 
@@ -29,15 +29,15 @@ namespace CustoLaser.Domain.Entities
         public DateTime DataCriacao { get; private set; }
         public DateTime DataCadastro { get; private set; }
 
-        public ICollection<OrcamentoItem> Itens { get; private set; } = new List<OrcamentoItem>();
+        public ICollection<QuoteItem> Itens { get; private set; } = new List<QuoteItem>();
 
         // EF
-        protected Orcamento()
+        protected Quote()
         {
             DataCadastro = DateTime.Now;
         }
 
-        private Orcamento(
+        private Quote(
             int? produtoId,
             string produtoNome,
             decimal quantidade,
@@ -63,7 +63,7 @@ namespace CustoLaser.Domain.Entities
             DataCriacao = DateTime.UtcNow;
         }
 
-        public static Orcamento Criar(
+        public static Quote Criar(
             int? produtoId,
             string produtoNome,
             decimal quantidade,
@@ -78,7 +78,7 @@ namespace CustoLaser.Domain.Entities
             if (margemPercentual < 0)
                 throw new ArgumentException("Margem não pode ser negativa.");
 
-            return new Orcamento(
+            return new Quote(
                 produtoId,
                 produtoNome,
                 quantidade,

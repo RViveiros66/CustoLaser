@@ -1,14 +1,13 @@
 ﻿using AutoMapper;
 using CustoLaser.Application.Interfaces;
-using CustoLaser.Application.Interfaces.Orcamentos;
-//using CustoLaser.Application.Interfaces.Parametros;
+using CustoLaser.Application.Interfaces.Quotes;
 using CustoLaser.Application.Services;
-using CustoLaser.Application.Services.Orcamentos;
+using CustoLaser.Application.Services.Quotes;
 using CustoLaser.Application.Services.Parametros;
 using CustoLaser.Domain.Interfaces.Repositories;
 using CustoLaser.Infra.Context;
 using CustoLaser.Infra.Repositories;
-using CustoLaser.Infra.Repositories.Orcamentos;
+using CustoLaser.Infra.Repositories.Quotes;
 using CustoLaser.Infra.Repositories.Parametros;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -35,7 +34,7 @@ public static class DependencyInjection
         services.AddScoped<IProdutoRepository, ProdutoRepository>();
         services.AddScoped<IProdutoInsumoRepository, ProdutoInsumoRepository>();
         services.AddScoped<IMaquinaRepository, MaquinaRepository>();
-        services.AddScoped<IOrcamentoRepository, OrcamentoRepository>();
+        services.AddScoped<IQuoteRepository, QuoteRepository>();
         services.AddScoped<IParametroSistemaRepository, ParametroSistemaRepository>();
         services.AddScoped<ICategoriaParametroRepository, CategoriaParametroRepository>();
 
@@ -46,7 +45,7 @@ public static class DependencyInjection
         services.AddScoped<ICategoriaParametroService, CategoriaParametroService>();
 
         // Serviços que ficam na Infra (exceção)
-        services.AddScoped<IOrcamentoService, OrcamentoService>();
+        services.AddScoped<IQuoteService, QuoteService>();
 
 
         return services;

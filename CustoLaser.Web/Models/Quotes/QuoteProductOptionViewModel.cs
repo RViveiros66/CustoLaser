@@ -1,6 +1,6 @@
-﻿namespace CustoLaser.Web.Models.Orcamentos
+﻿namespace CustoLaser.Web.Models.Quotes
 {
-    public class OrcamentoProdutoOpcaoViewModel
+    public class QuoteProductOptionViewModel
     {
         public int ProdutoId { get; set; }
         public string Nome { get; set; } = string.Empty;

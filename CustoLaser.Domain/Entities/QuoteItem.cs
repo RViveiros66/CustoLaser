@@ -3,10 +3,10 @@ using CustoLaser.Domain.Models;
 
 namespace CustoLaser.Domain.Entities
 {
-    public class OrcamentoItem : Entity
+    public class QuoteItem : Entity
     {
-        public int OrcamentoId { get; private set; }
-        public Orcamento Orcamento { get; private set; } = null!;
+        public int QuoteId { get; private set; }
+        public Quote Quote { get; private set; } = null!;
 
         public int ProdutoId { get; private set; }
         public Produto Produto { get; private set; } = null!;
@@ -17,7 +17,7 @@ namespace CustoLaser.Domain.Entities
         public decimal LucroUnitario { get; private set; }
         public decimal MargemPercentual { get; private set; }
 
-        public OrcamentoItem(
+        public QuoteItem(
             int produtoId,
             decimal quantidade,
             decimal custoUnitario,
@@ -31,15 +31,15 @@ namespace CustoLaser.Domain.Entities
         }
 
 
-        public OrcamentoItem(
-            int orcamentoId,
+        public QuoteItem(
+            int quoteId,
             int produtoId,
             decimal quantidade,
             decimal custoUnitario,
             decimal precoUnitario,
             decimal lucroUnitario)
         {
-            OrcamentoId = orcamentoId;
+            QuoteId = quoteId;
             ProdutoId = produtoId;
             Quantidade = quantidade;
             CustoUnitario = custoUnitario;

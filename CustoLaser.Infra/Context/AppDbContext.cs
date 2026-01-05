@@ -18,8 +18,8 @@ namespace CustoLaser.Infra.Context
         public DbSet<CategoriaParametro> CategoriaParametros { get; set; } = default!;
         public DbSet<ParametroSistema> ParametrosSistema { get; set; } = default!;
         public DbSet<Maquina> Maquinas { get; set; } = default!;
-        public DbSet<Orcamento> Orcamentos { get; set; } = default!;
-        public DbSet<OrcamentoItem> OrcamentoItens { get; set; } = default!;
+        public DbSet<Quote> Quotes { get; set; } = default!;
+        public DbSet<QuoteItem> QuoteItens { get; set; } = default!;
 
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -52,11 +52,11 @@ namespace CustoLaser.Infra.Context
             });
 
             // =======================
-            // Orcamento
+            // Quote
             // =======================
-            modelBuilder.Entity<Orcamento>(entity =>
+            modelBuilder.Entity<Quote>(entity =>
             {
-                entity.ToTable("Orcamentos");
+                entity.ToTable("Quotes");
 
                 entity.HasKey(o => o.Id);
 
@@ -65,17 +65,17 @@ namespace CustoLaser.Infra.Context
                       .IsRequired();
 
                 entity.HasMany(o => o.Itens)
-                      .WithOne(i => i.Orcamento)
-                      .HasForeignKey(i => i.OrcamentoId)
+                      .WithOne(i => i.Quote)
+                      .HasForeignKey(i => i.QuoteId)
                       .OnDelete(DeleteBehavior.Cascade);
             });
 
             // =======================
-            // OrcamentoItem
+            // QuoteItem
             // =======================
-            modelBuilder.Entity<OrcamentoItem>(entity =>
+            modelBuilder.Entity<QuoteItem>(entity =>
             {
-                entity.ToTable("OrcamentoItens");
+                entity.ToTable("QuoteItens");
 
                 entity.HasKey(i => i.Id);
 

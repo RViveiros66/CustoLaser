@@ -1,8 +1,8 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace CustoLaser.Web.Models.Orcamentos
+namespace CustoLaser.Web.Models.Quotes
 {
-    public class OrcamentoNovoProdutoViewModel
+    public class NewProductQuoteViewModel
     {
         // Só para identificar na tela (opcional)
         public string? NomeProduto { get; set; }
@@ -12,7 +12,7 @@ namespace CustoLaser.Web.Models.Orcamentos
         public decimal? TempoCortePadraoMinutos { get; set; }
 
         // Lista de insumos do rascunho
-        public List<OrcamentoNovoProdutoInsumoViewModel> Itens { get; set; } = new();
+        public List<NewProductQuoteSupplyItemViewModel> Itens { get; set; } = new();
     }
 }
 

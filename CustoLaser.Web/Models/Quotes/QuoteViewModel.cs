@@ -1,23 +1,24 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using CustoLaser.Web.Models.Quotes;
+using System.ComponentModel.DataAnnotations;
 
-namespace CustoLaser.Web.Models.Orcamentos
+namespace CustoLaser.Web.Models.Quotes
 {
-    public class OrcamentoViewModel : IValidatableObject
+    public class QuoteViewModel : IValidatableObject
     {
-        public OrcamentoModo Modo { get; set; } = OrcamentoModo.Existente;
+        public QuoteMode Modo { get; set; } = QuoteMode.Existing;
 
         // Produto existente
         public int? ProdutoId { get; set; }
         public string? Busca { get; set; }
 
         // Dropdown de produtos
-        public List<OrcamentoProdutoOpcaoViewModel> Produtos { get; set; } = new();
+        public List<QuoteProductOptionViewModel> Produtos { get; set; } = new();
 
         // ✅ NOVO: dropdown para Produto Novo
         public List<InsumoOpcaoViewModel> InsumosDisponiveis { get; set; } = new();
 
         // Produto novo (rascunho)
-        public OrcamentoNovoProdutoViewModel NovoProduto { get; set; } = new();
+        public NewProductQuoteViewModel NovoProduto { get; set; } = new();
 
         // 3 quantidades e 3 margens (sem valores padrão)
         public List<decimal?> Quantidades { get; set; } = new() { null, null, null };
@@ -27,7 +28,7 @@ namespace CustoLaser.Web.Models.Orcamentos
         public List<string> Erros { get; set; } = new();
 
         // Resultado
-        public List<OrcamentoResultadoViewModel> Resultados { get; set; } = new();
+        public List<QuoteResultViewModel> Resultados { get; set; } = new();
 
         public ProdutoInfoViewModel? ProdutoInfo { get; set; }
 
@@ -47,7 +48,7 @@ namespace CustoLaser.Web.Models.Orcamentos
             }
 
             // modo existente precisa de produto selecionado (na hora de calcular)
-            if (Modo == OrcamentoModo.Existente && ProdutoId.HasValue && ProdutoId.Value <= 0)
+            if (Modo == QuoteMode.Existing && ProdutoId.HasValue && ProdutoId.Value <= 0)
                 yield return new ValidationResult("Selecione um produto válido.", new[] { nameof(ProdutoId) });
         }
     }

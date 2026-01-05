@@ -1,9 +1,9 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using CustoLaser.Domain.Enums;
 
-namespace CustoLaser.Web.Models.Orcamentos
+namespace CustoLaser.Web.Models.Quotes
 {
-    public class OrcamentoNovoProdutoInsumoViewModel
+    public class NewProductQuoteSupplyItemViewModel
     {
         [Required(ErrorMessage = "Selecione um insumo.")]
         [Range(1, int.MaxValue, ErrorMessage = "Selecione um insumo válido.")]

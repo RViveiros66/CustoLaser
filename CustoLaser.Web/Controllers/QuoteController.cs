@@ -1,19 +1,19 @@
 ﻿using CustoLaser.Application.Interfaces;
 using CustoLaser.Domain.Common;
 using CustoLaser.Web.Models;
-using CustoLaser.Web.Models.Orcamentos;
+using CustoLaser.Web.Models.Quotes;
 using Microsoft.AspNetCore.Mvc;
 
 namespace CustoLaser.Web.Controllers;
 
-public class OrcamentoController : Controller
+public class QuoteController : Controller
 {
     private readonly IProdutoService _productService;
     private readonly IProdutoPrecoService _priceService;
     private readonly IInsumoService _supplyService;
     private readonly IParametroSistemaService _parameterService;
 
-    public OrcamentoController(
+    public QuoteController(
         IProdutoService productService,
         IProdutoPrecoService priceService,
         IInsumoService supplyService,
@@ -27,20 +27,20 @@ public class OrcamentoController : Controller
 
     // ----------------------- INDEX -----------------------
     [HttpGet]
-    public async Task<IActionResult> Index(OrcamentoModo mode = OrcamentoModo.Existente)
+    public async Task<IActionResult> Index(QuoteMode mode = QuoteMode.Existing)
     {
-        var model = new OrcamentoViewModel
+        var model = new QuoteViewModel
         {
             Modo = mode
         };
 
         model.Quantidades = EnsureThree(model.Quantidades);
         model.Margens = EnsureThree(model.Margens);
-        model.NovoProduto ??= new OrcamentoNovoProdutoViewModel();
-        model.NovoProduto.Itens ??= new List<OrcamentoNovoProdutoInsumoViewModel>();
+        model.NovoProduto ??= new NewProductQuoteViewModel();
+        model.NovoProduto.Itens ??= new List<NewProductQuoteSupplyItemViewModel>();
 
         model.InsumosDisponiveis = await LoadSuppliesAsync();
-        model.Produtos = new List<OrcamentoProdutoOpcaoViewModel>();
+        model.Produtos = new List<QuoteProductOptionViewModel>();
 
         return View(model);
     }
@@ -48,7 +48,7 @@ public class OrcamentoController : Controller
     // ----------------------- SEARCH -----------------------
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Search(OrcamentoViewModel model)
+    public async Task<IActionResult> Search(QuoteViewModel model)
     {
         model.Erros ??= new();
         model.Resultados = new();
@@ -60,7 +60,7 @@ public class OrcamentoController : Controller
 
         if (!string.IsNullOrWhiteSpace(model.Busca))
         {
-            var product = await _productService.GetProdutoByNomeAsync(model.Busca);
+            var product = await _productService.GetByNameAsync(model.Busca);
             if (product != null)
             {
                 model.ProdutoInfo = new ProdutoInfoViewModel
@@ -82,7 +82,7 @@ public class OrcamentoController : Controller
     // ----------------------- CALCULATE -----------------------
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Calculate(OrcamentoViewModel model)
+    public async Task<IActionResult> Calculate(QuoteViewModel model)
     {
         model.Erros ??= new();
         model.Resultados = new();
@@ -94,7 +94,7 @@ public class OrcamentoController : Controller
 
         model.InsumosDisponiveis = await LoadSuppliesAsync();
 
-        model.Produtos = model.Modo == OrcamentoModo.Existente
+        model.Produtos = model.Modo == QuoteMode.Existing
             ? await LoadProductsAsync(model.Busca)
             : new();
 
@@ -104,15 +104,15 @@ public class OrcamentoController : Controller
         if (!quantities.Any()) model.Erros.Add("Provide at least one quantity greater than zero.");
         if (!margins.Any()) model.Erros.Add("Provide at least one margin greater than zero.");
 
-        if (model.Modo == OrcamentoModo.Existente && !model.ProdutoId.HasValue)
+        if (model.Modo == QuoteMode.Existing && !model.ProdutoId.HasValue)
             model.Erros.Add("Select an existing product.");
-        else if (model.Modo == OrcamentoModo.Novo && model.NovoProduto?.TempoCortePadraoMinutos <= 0)
+        else if (model.Modo == QuoteMode.New && model.NovoProduto?.TempoCortePadraoMinutos <= 0)
             model.Erros.Add("Provide cutting time for new product.");
 
         if (model.Erros.Any())
             return View("Index", model);
 
-        if (model.Modo == OrcamentoModo.Existente)
+        if (model.Modo == QuoteMode.Existing)
             await CalculateExistingProductAsync(model, quantities, margins);
         else
             await CalculateNewProductAsync(model, quantities, margins);
@@ -138,7 +138,7 @@ public class OrcamentoController : Controller
     // ======================= PRIVATE =======================
 
     private async Task CalculateExistingProductAsync(
-        OrcamentoViewModel model,
+        QuoteViewModel model,
         List<decimal> quantities,
         List<decimal> margins)
     {
@@ -148,7 +148,7 @@ public class OrcamentoController : Controller
 
             foreach (var qty in quantities)
             {
-                model.Resultados.Add(new OrcamentoResultadoViewModel
+                model.Resultados.Add(new QuoteResultViewModel
                 {
                     ProdutoId = model.ProdutoId,
                     ProdutoNome = calc.Nome,
@@ -166,7 +166,7 @@ public class OrcamentoController : Controller
     }
 
     private async Task CalculateNewProductAsync(
-        OrcamentoViewModel model,
+        QuoteViewModel model,
         List<decimal> quantities,
         List<decimal> margins)
     {
@@ -182,8 +182,8 @@ public class OrcamentoController : Controller
         }
 
         var hours = model.NovoProduto.TempoCortePadraoMinutos / 60m;
-        var machine = await _parameterService.GetValorDecimalPorChaveAsync(ParametroChaves.CustoMaquinaHora) ?? 0;
-        var labor = await _parameterService.GetValorDecimalPorChaveAsync(ParametroChaves.CustoMaoObraHora) ?? 0;
+        var machine = await _parameterService.GetDecimalValueByKeyAsync(ParametroChaves.CustoMaquinaHora) ?? 0;
+        var labor = await _parameterService.GetDecimalValueByKeyAsync(ParametroChaves.CustoMaoObraHora) ?? 0;
 
         var totalCost = costSupplies + hours * (machine + labor);
 
@@ -193,7 +193,7 @@ public class OrcamentoController : Controller
 
             foreach (var qty in quantities)
             {
-                model.Resultados.Add(new OrcamentoResultadoViewModel
+                model.Resultados.Add(new QuoteResultViewModel
                 {
                     ProdutoId = null,
                     ProdutoNome = model.NovoProduto.NomeProduto ?? "New product",
@@ -220,12 +220,12 @@ public class OrcamentoController : Controller
         return list.Take(3).ToList();
     }
 
-    private async Task<List<OrcamentoProdutoOpcaoViewModel>> LoadProductsAsync(string? search)
+    private async Task<List<QuoteProductOptionViewModel>> LoadProductsAsync(string? search)
     {
-        var products = await _productService.ObterTodosAsync();
+        var products = await _productService.GetAllAsync();
         return products
             .Where(p => p.Nome.Contains(search ?? "", StringComparison.OrdinalIgnoreCase))
-            .Select(p => new OrcamentoProdutoOpcaoViewModel
+            .Select(p => new QuoteProductOptionViewModel
             {
                 ProdutoId = p.Id,
                 Nome = p.Nome,

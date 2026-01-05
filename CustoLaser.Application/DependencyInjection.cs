@@ -1,7 +1,7 @@
 ﻿using CustoLaser.Application.Interfaces;
-using CustoLaser.Application.Interfaces.Orcamentos;
+using CustoLaser.Application.Interfaces.Quotes;
 using CustoLaser.Application.Services;
-using CustoLaser.Application.Services.Orcamentos;
+using CustoLaser.Application.Services.Quotes;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace CustoLaser.Application;
@@ -14,7 +14,7 @@ public static class DependencyInjection
         services.AddScoped<IProdutoInsumoService, ProdutoInsumoService>();
         services.AddScoped<IProdutoPrecoService, ProdutoPrecoService>();
         services.AddScoped<IMaquinaService, MaquinaService>();
-        services.AddScoped<IOrcamentoService, OrcamentoService>();
+        services.AddScoped<IQuoteService, QuoteService>();
 
         return services;
     }

@@ -1,12 +1,12 @@
-﻿namespace CustoLaser.Application.DTOs.Orcamentos
+﻿namespace CustoLaser.Application.DTOs.Quotes
 {
-    public class OrcamentoDto
+    public class CreateQuoteDto
     {
-        public int Id { get; set; }
-
-        // Produto (opcional — pode ser produto novo)
+        // Produto existente (opcional)
         public int? ProdutoId { get; set; }
-        public string ProdutoNome { get; set; } = string.Empty;
+
+        // Produto novo (quando não houver ProdutoId)
+        public string? ProdutoNome { get; set; }
 
         // Dados do orçamento
         public decimal Quantidade { get; set; }
@@ -20,9 +20,7 @@
         public decimal CustoTotal { get; set; }
         public decimal PrecoTotal { get; set; }
         public decimal LucroTotal { get; set; }
-
-        // Auditoria
-        public DateTime DataCriacao { get; set; }
     }
 }
+
 

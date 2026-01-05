@@ -4,9 +4,9 @@ namespace CustoLaser.Application.Interfaces
 {
     public interface IProdutoPrecoService
     {
-        Task<ProdutoPrecoCalculadoDto> CalcularPrecoAsync(int produtoId, decimal margemPercentual);
+        Task<ProdutoPrecoCalculadoDto> CalculatePriceAsync(int produtoId, decimal margemPercentual);
 
-        Task<List<ProdutoPrecoCalculadoDto>> CalcularPrecosAsync(decimal margemPercentual);
+        Task<List<ProdutoPrecoCalculadoDto>> CalculatePricesAsync(decimal margemPercentual);
     }
 }
 

@@ -47,7 +47,7 @@ namespace CustoLaser.Web.Controllers
             var dto = new UpdateMaquinaDto
             {
                 Nome = maquina.Nome,
-                Descricao = maquina.Descricao
+                Description = maquina.Description
             };
 
             ViewBag.MaquinaId = maquina.Id;

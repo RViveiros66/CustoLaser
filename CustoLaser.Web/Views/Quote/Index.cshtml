@@ -21,12 +21,12 @@
 
 <h2>Quote</h2>
 
-@if (Model.Erros != null && Model.Erros.Any())
+@if (Model.Errors != null && Model.Errors.Any())
 {
     <div style="border:1px solid #c00; padding:10px; margin-bottom:12px;">
         <strong>Please fix the issues before calculating:</strong>
         <ul>
-            @foreach (var e in Model.Erros)
+            @foreach (var e in Model.Errors)
             {
                 <li>@e</li>
             }

@@ -22,7 +22,7 @@ public class ParametroSistemaService : IParametroSistemaService
     // CRUD
     // =======================
 
-    public async Task<List<ParametroSistemaDto>> GetAllAsync()
+    public async Task<IEnumerable<ParametroSistemaDto>> GetAllAsync()
     {
         var list = await _repository.GetAllAsync();
         return _mapper.Map<List<ParametroSistemaDto>>(list);
@@ -34,15 +34,16 @@ public class ParametroSistemaService : IParametroSistemaService
         return _mapper.Map<ParametroSistemaDto?>(entity);
     }
 
-    public async Task CreateAsync(CreateParametroSistemaDto dto)
+    public async Task<int> CreateAsync(CreateParametroSistemaDto dto)
     {
         var entity = _mapper.Map<ParametroSistema>(dto);
         await _repository.AddAsync(entity);
+        return entity.ParametroSistemaId; // ou entity.Id, dependendo do nome
     }
 
-    public async Task UpdateAsync(UpdateParametroSistemaDto dto)
+    public async Task UpdateAsync(int id, UpdateParametroSistemaDto dto)
     {
-        var entity = await _repository.GetByIdAsync(dto.ParametroSistemaId);
+        var entity = await _repository.GetByIdAsync(id);
         if (entity is null)
             throw new InvalidOperationException("Parâmetro do sistema não encontrado.");
 

@@ -1,5 +1,6 @@
 ﻿using CustoLaser.Application.DTOs.Parametros.ParametroSistema;
 using CustoLaser.Application.Interfaces;
+using CustoLaser.Application.Services.Parametros;
 using CustoLaser.Domain.Common;
 using CustoLaser.Web.ViewModels.Parametros;
 using Microsoft.AspNetCore.Mvc;
@@ -44,34 +45,39 @@ public class CostParametersController : Controller
         if (!ModelState.IsValid)
             return View(model);
 
-        var parametroMaquina =
+        var machineParam =
             await _parameterService.GetByKeyAsync(ParametroChaves.CustoMaquinaHora);
 
-        if (parametroMaquina is not null)
+        if (machineParam is not null)
         {
-            await _parameterService.UpdateAsync(new UpdateParametroSistemaDto
+            var dto = new UpdateParametroSistemaDto
             {
-                ParametroSistemaId = parametroMaquina.ParametroSistemaId,
+                ParametroSistemaId = machineParam.ParametroSistemaId,
                 ValorDecimal = model.MachineCostPerHour
-            });
+            };
+
+            await _parameterService.UpdateAsync(machineParam.ParametroSistemaId, dto);
         }
 
-        var parametroMaoObra =
+        var laborParam =
             await _parameterService.GetByKeyAsync(ParametroChaves.CustoMaoObraHora);
 
-        if (parametroMaoObra is not null)
+        if (laborParam is not null)
         {
-            await _parameterService.UpdateAsync(new UpdateParametroSistemaDto
+            var dto = new UpdateParametroSistemaDto
             {
-                ParametroSistemaId = parametroMaoObra.ParametroSistemaId,
+                ParametroSistemaId = laborParam.ParametroSistemaId,
                 ValorDecimal = model.LaborCostPerHour
-            });
+            };
+
+            await _parameterService.UpdateAsync(laborParam.ParametroSistemaId, dto);
         }
 
         TempData["SuccessMessage"] = "Parameters updated successfully.";
 
         return RedirectToAction(nameof(Index));
     }
+
 }
 
 

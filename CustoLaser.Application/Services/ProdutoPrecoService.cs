@@ -24,7 +24,7 @@ public class ProdutoPrecoService : IProdutoPrecoService
     // Business rules
     // =======================
 
-    public async Task<ProdutoPrecoCalculadoDto> CalcularPrecoAsync(
+    public async Task<ProdutoPrecoCalculadoDto> CalculatePriceAsync(
         int produtoId,
         decimal margemPercentual)
     {
@@ -76,7 +76,7 @@ public class ProdutoPrecoService : IProdutoPrecoService
         };
     }
 
-    public async Task<List<ProdutoPrecoCalculadoDto>> CalcularPrecosAsync(
+    public async Task<List<ProdutoPrecoCalculadoDto>> CalculatePricesAsync(
         decimal margemPercentual)
     {
         if (margemPercentual < 0)
@@ -88,7 +88,7 @@ public class ProdutoPrecoService : IProdutoPrecoService
 
         foreach (var produto in produtos)
         {
-            var calculado = await CalcularPrecoAsync(produto.Id, margemPercentual);
+            var calculado = await CalculatePriceAsync(produto.Id, margemPercentual);
             result.Add(calculado);
         }
 

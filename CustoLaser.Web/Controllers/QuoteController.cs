@@ -50,7 +50,7 @@ public class QuoteController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Search(QuoteViewModel model)
     {
-        model.Erros ??= new();
+        model.Errors ??= new();
         model.Resultados = new();
 
         model.Quantidades = EnsureThree(model.Quantidades);
@@ -72,7 +72,7 @@ public class QuoteController : Controller
             }
             else
             {
-                model.Erros.Add("Product not found.");
+                model.Errors.Add("Product not found.");
             }
         }
 
@@ -84,7 +84,7 @@ public class QuoteController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Calculate(QuoteViewModel model)
     {
-        model.Erros ??= new();
+        model.Errors ??= new();
         model.Resultados = new();
 
         model.Quantidades = EnsureThree(model.Quantidades);
@@ -101,15 +101,15 @@ public class QuoteController : Controller
         var quantities = model.Quantidades.Where(q => q is > 0).Select(q => q!.Value).Distinct().ToList();
         var margins = model.Margens.Where(m => m is > 0).Select(m => m!.Value).Distinct().ToList();
 
-        if (!quantities.Any()) model.Erros.Add("Provide at least one quantity greater than zero.");
-        if (!margins.Any()) model.Erros.Add("Provide at least one margin greater than zero.");
+        if (!quantities.Any()) model.Errors.Add("Provide at least one quantity greater than zero.");
+        if (!margins.Any()) model.Errors.Add("Provide at least one margin greater than zero.");
 
         if (model.Modo == QuoteMode.Existing && !model.ProdutoId.HasValue)
-            model.Erros.Add("Select an existing product.");
+            model.Errors.Add("Select an existing product.");
         else if (model.Modo == QuoteMode.New && model.NovoProduto?.TempoCortePadraoMinutos <= 0)
-            model.Erros.Add("Provide cutting time for new product.");
+            model.Errors.Add("Provide cutting time for new product.");
 
-        if (model.Erros.Any())
+        if (model.Errors.Any())
             return View("Index", model);
 
         if (model.Modo == QuoteMode.Existing)
@@ -124,7 +124,7 @@ public class QuoteController : Controller
     [HttpGet]
     public async Task<IActionResult> GetProductInfo(int productId)
     {
-        var product = await _productService.ObterPorIdAsync(productId);
+        var product = await _productService.GetByIdAsync(productId);
         if (product == null) return NotFound();
 
         return Json(new
@@ -144,7 +144,7 @@ public class QuoteController : Controller
     {
         foreach (var margin in margins)
         {
-            var calc = await _priceService.CalcularPrecoAsync(model.ProdutoId!.Value, margin);
+            var calc = await _priceService.CalculatePriceAsync(model.ProdutoId!.Value, margin);
 
             foreach (var qty in quantities)
             {
@@ -171,7 +171,7 @@ public class QuoteController : Controller
         List<decimal> margins)
     {
         var supplies = await _supplyService.GetAllAsync();
-        var suppliesMap = supplies.ToDictionary(i => i.InsumoId);
+        var suppliesMap = supplies.ToDictionary(i => i.Id);
 
         decimal costSupplies = 0m;
 
@@ -182,8 +182,8 @@ public class QuoteController : Controller
         }
 
         var hours = model.NovoProduto.TempoCortePadraoMinutos / 60m;
-        var machine = await _parameterService.GetDecimalValueByKeyAsync(ParametroChaves.CustoMaquinaHora) ?? 0;
-        var labor = await _parameterService.GetDecimalValueByKeyAsync(ParametroChaves.CustoMaoObraHora) ?? 0;
+        var machine = await _parameterService.GetDecimalValueByKeyAsync(ParametroChaves.CustoMaquinaHora) ?? 0m;
+        var labor = await _parameterService.GetDecimalValueByKeyAsync(ParametroChaves.CustoMaoObraHora) ?? 0m;
 
         var totalCost = costSupplies + hours * (machine + labor);
 
@@ -213,6 +213,9 @@ public class QuoteController : Controller
     private static decimal Round2(decimal v) =>
         Math.Round(v, 2, MidpointRounding.AwayFromZero);
 
+    private static decimal Round2(decimal? v) =>
+        Math.Round(v ?? 0m, 2, MidpointRounding.AwayFromZero);
+
     private static List<decimal?> EnsureThree(List<decimal?>? list)
     {
         list ??= new();
@@ -241,7 +244,7 @@ public class QuoteController : Controller
         return supplies
             .Select(i => new InsumoOpcaoViewModel
             {
-                InsumoId = i.InsumoId,
+                InsumoId = i.Id,
                 Nome = i.Nome,
                 UnidadeBase = i.Unidade,
                 Grandeza = UnidadeMedidaHelper.ObterGrandeza(i.Unidade)

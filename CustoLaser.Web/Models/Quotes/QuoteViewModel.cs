@@ -25,7 +25,7 @@ namespace CustoLaser.Web.Models.Quotes
         public List<decimal?> Margens { get; set; } = new() { null, null, null };
 
         // Mensagens amigáveis (se você estiver usando na View)
-        public List<string> Erros { get; set; } = new();
+        public List<string> Errors { get; set; } = new();
 
         // Resultado
         public List<QuoteResultViewModel> Resultados { get; set; } = new();

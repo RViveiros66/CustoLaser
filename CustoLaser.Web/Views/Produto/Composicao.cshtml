@@ -1,0 +1,211 @@
+﻿@model CustoLaser.Web.Models.ProdutoComposicaoViewModel
+
+@using System.Text.Json
+@using CustoLaser.Domain.Enums
+@using CustoLaser.Domain.Common
+
+@{
+    ViewData["Title"] = "Composição do Produto";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    // Para o JS do CREATE (dropdown de unidade)
+    var allUnits = Enum.GetNames(typeof(UnidadeMedida));
+
+    var unitToGrandeza = allUnits.ToDictionary(
+        u => u,
+        u => UnidadeMedidaHelper.ObterGrandeza(Enum.Parse<UnidadeMedida>(u)).ToString()
+    );
+}
+
+<h2>Composição do Produto</h2>
+
+<p>
+    <strong>@Model.ProdutoNome</strong> (Id: @Model.ProdutoId)
+</p>
+
+<hr />
+
+<h3>Insumos do produto</h3>
+
+<table border="1" cellpadding="6" style="width:100%; border-collapse:collapse;">
+    <thead>
+        <tr>
+            <th>Insumo</th>
+            <th>Quantidade (salva na unidade base)</th>
+            <th>Unidade base</th>
+            <th>Custo Unitário (snapshot)</th>
+            <th>Custo do item</th>
+            <th style="min-width:240px;">Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model.Itens == null || !Model.Itens.Any())
+        {
+            <tr>
+                <td colspan="6">Nenhum insumo vinculado a este produto.</td>
+            </tr>
+        }
+        else
+        {
+            foreach (var item in Model.Itens)
+            {
+                var custoItem = item.Quantidade * item.CustoUnitarioSnapshot;
+
+                <tr>
+                    <td>@item.InsumoNome</td>
+                    <td>@item.Quantidade.ToString("F4")</td>
+                    <td>@item.Unidade</td>
+                    <td>@item.CustoUnitarioSnapshot.ToString("F2")</td>
+                    <td>@custoItem.ToString("F2")</td>
+
+                    <td>
+                        <!-- Remover -->
+                        <form asp-controller="ProdutoInsumo" asp-action="Delete" method="post" style="display:inline;">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@item.ProdutoInsumoId" />
+                            <button type="submit">Remover</button>
+                        </form>
+
+                        <!-- Editar (expansível) -->
+                        <details style="display:inline-block; margin-left:10px;">
+                            <summary style="cursor:pointer;">Editar</summary>
+
+                            <form asp-controller="ProdutoInsumo" asp-action="Edit" method="post" style="margin-top:10px;">
+                                @Html.AntiForgeryToken()
+
+                                <input type="hidden" name="ProdutoInsumoId" value="@item.ProdutoInsumoId" />
+
+                                <div style="margin-bottom:8px;">
+                                    <label>Quantidade</label><br />
+                                    <input name="Quantidade" type="number" step="0.0001" value="@item.Quantidade.ToString("F4")" />
+                                    <div style="font-size:12px; opacity:.8; margin-top:4px;">
+                                        Observação: a quantidade acima está salva na unidade base (<strong>@item.Unidade</strong>).
+                                        Se seu UpdateAsync converter unidade, você pode informar em outra unidade abaixo.
+                                    </div>
+                                </div>
+
+                                <div style="margin-bottom:8px;">
+                                    <label>Unidade informada</label><br />
+
+                                    @{
+                                        // Unidade base do item vem como string (item.Unidade)
+                                        var ok = Enum.TryParse<UnidadeMedida>(item.Unidade, true, out var baseUnit);
+                                        var grandeza = ok ? UnidadeMedidaHelper.ObterGrandeza(baseUnit) : GrandezaMedida.Contagem;
+
+                                        List<UnidadeMedida> unidadesPermitidas;
+
+                                        if (!ok)
+                                        {
+                                            unidadesPermitidas = new List<UnidadeMedida>();
+                                        }
+                                        else if (grandeza == GrandezaMedida.Contagem)
+                                        {
+                                            // ✅ Contagem: apenas a unidade base (sem conversão)
+                                            unidadesPermitidas = new List<UnidadeMedida> { baseUnit };
+                                        }
+                                        else
+                                        {
+                                            unidadesPermitidas = Enum.GetValues(typeof(UnidadeMedida))
+                                            .Cast<UnidadeMedida>()
+                                            .Where(u => UnidadeMedidaHelper.PodeConverterEntre(u, baseUnit))
+                                            .ToList();
+                                        }
+                                    }
+
+                                    <!-- ✅ NÃO desabilitar: disabled não envia no POST -->
+                                    <select name="UnidadeMedida">
+                                        @foreach (var u in unidadesPermitidas)
+                                        {
+                                            if (ok && u == baseUnit)
+                                            {
+                                                <option value="@u" selected>@u</option>
+                                            }
+                                            else
+                                            {
+                                                <option value="@u">@u</option>
+                                            }
+                                        }
+                                    </select>
+
+                                    @if (ok && UnidadeMedidaHelper.ObterGrandeza(baseUnit) == GrandezaMedida.Contagem)
+                                    {
+                                        <div style="font-size:12px; opacity:.8; margin-top:4px;">
+                                            Este insumo é de <strong>contagem</strong>, então a unidade fica fixa e não há conversão.
+                                        </div>
+                                    }
+                                </div>
+
+                                <button type="submit">Salvar edição</button>
+                            </form>
+                        </details>
+                    </td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>
+
+<p style="margin-top:10px;">
+    <strong>Custo total de insumos:</strong> @Model.CustoTotal.ToString("F2")
+</p>
+
+<hr />
+
+<h3>Adicionar insumo ao produto</h3>
+
+<!-- Dados que o JS usa -->
+<div id="composicao-data"
+     data-all-units='@Html.Raw(JsonSerializer.Serialize(allUnits))'
+     data-unit-to-grandeza='@Html.Raw(JsonSerializer.Serialize(unitToGrandeza))'>
+</div>
+
+<form asp-controller="ProdutoInsumo" asp-action="Create" method="post">
+    @Html.AntiForgeryToken()
+
+    <input type="hidden" name="ProdutoId" value="@Model.ProdutoId" />
+
+    <div style="margin-bottom:10px;">
+        <label>Insumo</label><br />
+        <select id="InsumoId" name="InsumoId">
+            @foreach (var insumo in Model.InsumosDisponiveis)
+            {
+                <option value="@insumo.InsumoId"
+                        data-unidade-base="@insumo.UnidadeBase.ToString()"
+                        data-grandeza="@insumo.Grandeza.ToString()">
+                    @insumo.Nome (@insumo.UnidadeBase)
+                </option>
+            }
+        </select>
+    </div>
+
+    <div style="margin-bottom:10px;">
+        <label>Quantidade</label><br />
+        <input name="Quantidade" type="number" step="0.0001" />
+    </div>
+
+    <div style="margin-bottom:10px;">
+        <label>Unidade de medida (do valor digitado)</label><br />
+
+        <!-- ✅ ID único do CREATE -->
+        <select id="UnidadeMedidaCreate" name="UnidadeMedida"></select>
+
+        <div style="font-size:12px; opacity:.8; margin-top:4px;">
+            O sistema converte automaticamente para a unidade base do insumo ao salvar.
+            Para itens de contagem, a unidade fica fixa.
+        </div>
+    </div>
+
+    <button type="submit">Adicionar</button>
+</form>
+
+<p style="margin-top:14px;">
+    <a asp-controller="ProdutoPreco" asp-action="Index" asp-route-margemPercentual="30">
+        Simular preços com margem (todos os produtos)
+    </a>
+</p>
+
+<p>
+    <a asp-controller="Produto" asp-action="Index">Voltar para lista de produtos</a>
+</p>
+
+<script src="~/js/produto-composicao.js" asp-append-version="true"></script>

@@ -1,0 +1,7 @@
+﻿namespace CustoLaser.Application.DTOs.Maquinas;
+
+public class CreateMaquinaDto
+{
+    public string Nome { get; set; } = string.Empty;
+}
+

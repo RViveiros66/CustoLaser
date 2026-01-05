@@ -1,0 +1,42 @@
+﻿@model IEnumerable<CustoLaser.Application.DTOs.Insumos.InsumoDto>
+@{
+    ViewData["Title"] = "Insumos";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Insumos</h2>
+
+<p>
+    <a asp-controller="Insumo" asp-action="Create">Novo Insumo</a>
+</p>
+
+<table border="1" cellpadding="4">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Nome</th>
+            <th>Tipo</th>
+            <th>Unidade</th>
+            <th>Preço Unitário</th>
+            <th>Estoque Ref.</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var i in Model)
+        {
+            <tr>
+                <td>@i.Id</td>
+                <td>@i.Nome</td>
+                <td>@i.Tipo</td>
+                <td>@i.Unidade</td>
+                <td>@i.PrecoUnitario</td>
+                <td>@i.Estoque</td>
+                <td>
+                    <a asp-controller="Insumo" asp-action="Edit" asp-route-id="@i.Id">Editar</a> |
+                    <a asp-controller="Insumo" asp-action="Delete" asp-route-id="@i.Id">Excluir</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

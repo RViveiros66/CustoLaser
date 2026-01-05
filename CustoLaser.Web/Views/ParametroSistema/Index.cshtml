@@ -1,0 +1,45 @@
+﻿@model IEnumerable<CustoLaser.Application.DTOs.Parametros.ParametroSistema.ParametroSistemaDto>
+
+<h1>Parâmetros do Sistema</h1>
+
+<p>
+    <a asp-action="Create">Novo parâmetro</a>
+</p>
+
+@if (Model is null || !Model.Any())
+{
+    <p>Nenhum parâmetro cadastrado.</p>
+}
+else
+{
+    <th>Ações</th>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Chave</th>
+                <th>Nome</th>
+                <th>Ativo</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var p in Model)
+            {
+                <tr>
+                    <td>@p.ParametroSistemaId</td>
+                    <td>@p.Chave</td>
+                    <td>@p.Nome</td>
+                    <td>@p.Ativo</td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@p.ParametroSistemaId">Editar</a> |
+                        <a asp-action="Delete" asp-route-id="@p.ParametroSistemaId">Excluir</a> |
+                        <a asp-action="Details" asp-route-id="@p.ParametroSistemaId">Detalhes</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+

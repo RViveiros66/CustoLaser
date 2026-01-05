@@ -1,0 +1,55 @@
+﻿@model CustoLaser.Web.Models.Produtos.ProdutosPrecoListaViewModel
+@{
+    ViewData["Title"] = "Simulação de Preços de Produtos";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Simulação de Preços de Produtos</h2>
+
+<form asp-action="Index" method="get">
+    <label for="margemPercentual">Margem (%)</label>
+    <input type="number" step="0.01" name="margemPercentual" value="@Model.MargemPercentual" />
+    <button type="submit">Recalcular</button>
+</form>
+
+<p>Margem atual: @Model.MargemPercentual.ToString("F2") %</p>
+
+<p>
+    <a asp-action="ExportarExcel" asp-route-margemPercentual="@Model.MargemPercentual">
+        Exportar para Excel
+    </a>
+</p>
+
+<table border="1" cellpadding="4">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Produto</th>
+            <th>Custo Insumos (R$)</th>
+            <th>Custo Tempo (R$)</th>
+            <th>Custo Total (R$)</th>
+            <th>Preço Sugerido (R$)</th>
+            <th>Lucro Estimado (R$)</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Itens)
+        {
+            <tr>
+                <td>@item.ProdutoId</td>
+                <td>@item.Nome</td>
+                <td>@item.CustoInsumos.ToString("F2")</td>
+                <td>@item.CustoTempo.ToString("F2")</td>
+                <td>@item.CustoTotal.ToString("F2")</td>
+                <td>@item.PrecoSugerido.ToString("F2")</td>
+                <td>@item.LucroEstimado.ToString("F2")</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<p style="margin-top: 10px;">
+    <a asp-controller="ProdutoPreco" asp-action="Index">Voltar para lista de produtos</a>
+</p>
+
+

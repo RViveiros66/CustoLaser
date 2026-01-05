@@ -1,0 +1,300 @@
+﻿@model CustoLaser.Web.Models.Orcamentos.OrcamentoViewModel
+@using CustoLaser.Web.Models.Orcamentos
+@using System.Text.Json
+@using CustoLaser.Domain.Enums
+@using CustoLaser.Domain.Common
+
+@{
+    ViewData["Title"] = "Orçamento";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    // Para montar o dropdown de unidade do modo NOVO
+    var allUnits = Enum.GetNames(typeof(UnidadeMedida));
+    var unitToGrandeza = allUnits.ToDictionary(
+        u => u,
+        u => UnidadeMedidaHelper.ObterGrandeza(Enum.Parse<UnidadeMedida>(u)).ToString()
+    );
+
+    var showExistente = Model.Modo == OrcamentoModo.Existente;
+    var showNovo = Model.Modo == OrcamentoModo.Novo;
+}
+
+<h2>Orçamento</h2>
+
+@if (Model.Erros != null && Model.Erros.Any())
+{
+    <div style="border:1px solid #c00; padding:10px; margin-bottom:12px;">
+        <strong>Corrija antes de calcular:</strong>
+        <ul>
+            @foreach (var e in Model.Erros)
+            {
+                <li>@e</li>
+            }
+        </ul>
+    </div>
+}
+
+<hr />
+
+<form asp-action="Calcular" method="post">
+    @Html.AntiForgeryToken()
+
+    <h3>1) Escolha o modo</h3>
+
+    <div style="margin-bottom:10px;">
+        <label style="margin-right:12px;">
+            <input type="radio" id="modoExistente" name="Modo" value="Existente" @(showExistente ? "checked" : "") />
+            Produto Existente
+        </label>
+
+        <label>
+            <input type="radio" id="modoNovo" name="Modo" value="Novo" @(showNovo ? "checked" : "") />
+            Produto Novo
+        </label>
+    </div>
+
+    <!-- =========================
+         BLOCO: PRODUTO EXISTENTE
+         ========================= -->
+    <div id="blocoExistente" style="padding:10px; border:1px solid #ddd; margin-bottom:12px; @(showExistente ? "" : "display:none;")">
+
+        <h4>Produto existente</h4>
+
+        <div style="margin-bottom:10px;">
+            <label for="Busca">Nome do produto</label><br />
+            <input id="Busca" name="Busca" value="@(Model.Busca ?? "")" />
+            <button type="submit"
+                    formaction="@Url.Action("Buscar", "Orcamento")"
+                    formmethod="post">
+                Buscar
+            </button>
+        </div>
+
+        <div style="margin-bottom:10px;">
+            <label>Produto</label><br />
+            <select id="ProdutoId" name="ProdutoId">
+                <option value="">-- selecione --</option>
+
+                @foreach (var p in Model.Produtos)
+                {
+                    if (Model.ProdutoId.HasValue && Model.ProdutoId.Value == p.ProdutoId)
+                    {
+                        <option value="@p.ProdutoId" selected="selected">@p.Nome</option>
+                    }
+                    else
+                    {
+                        <option value="@p.ProdutoId">@p.Nome</option>
+                    }
+                }
+            </select>
+        </div>
+
+        <!-- Bloco para exibir informações do produto -->
+        <div id="produtoInfo" style="display:@(Model.ProdutoInfo != null ? "block" : "none")">
+            <h4>Informações do Produto</h4>
+            <ul>
+                <li><strong>Código:</strong> @Model.ProdutoInfo?.Codigo</li>
+                <li><strong>Nome:</strong> @Model.ProdutoInfo?.Nome</li>
+                <li><strong>Categoria:</strong> @Model.ProdutoInfo?.Categoria</li>
+                <li><strong>Tamanho:</strong> @Model.ProdutoInfo?.Tamanho</li>
+                <li><strong>Último Preço de Venda:</strong> @Model.ProdutoInfo?.UltimoPrecoVenda</li>
+                <li><strong>Última Venda:</strong> @Model.ProdutoInfo?.UltimaVenda?.ToString("dd/MM/yyyy")</li>
+            </ul>
+        </div>
+
+
+    </div>
+
+    <!-- =========================
+         BLOCO: PRODUTO NOVO
+         ========================= -->
+    <div id="blocoNovo" style="padding:10px; border:1px solid #ddd; margin-bottom:12px; @(showNovo ? "" : "display:none;")">
+
+        <h4>Produto novo (rascunho)</h4>
+
+        <div style="margin-bottom:10px;">
+            <label>Nome do produto (opcional)</label><br />
+            <input name="NovoProduto.NomeProduto" value="@Model.NovoProduto?.NomeProduto" />
+        </div>
+
+        <div style="margin-bottom:10px;">
+            <label>Tempo de corte (min)</label><br />
+            <input id="TempoCorte" type="number" step="0.01" name="NovoProduto.TempoCortePadraoMinutos"
+                   value="@(Model.NovoProduto?.TempoCortePadraoMinutos?.ToString() ?? "")" />
+        </div>
+
+        <hr />
+
+        <h5>Composição (insumos)</h5>
+
+        <!-- Template fixo (NÃO fica dentro do #novo-itens) -->
+        <select id="insumoTemplate" style="display:none;">
+            <option value="">-- selecione --</option>
+            @foreach (var ins in Model.InsumosDisponiveis)
+            {
+                <option value="@ins.InsumoId"
+                        data-unidade-base="@ins.UnidadeBase"
+                        data-grandeza="@ins.Grandeza">
+                    @ins.Nome (@ins.UnidadeBase)
+                </option>
+            }
+        </select>
+
+        <div id="novo-itens">
+
+            @{
+                // garante pelo menos 1 linha na tela
+                if (Model.NovoProduto == null)
+                {
+                    Model.NovoProduto = new();
+                }
+                if (Model.NovoProduto.Itens == null)
+                {
+                    Model.NovoProduto.Itens = new();
+                }
+                if (!Model.NovoProduto.Itens.Any())
+                {
+                    Model.NovoProduto.Itens.Add(new OrcamentoNovoProdutoInsumoViewModel());
+                }
+            }
+
+            @for (int i = 0; i < Model.NovoProduto.Itens.Count; i++)
+            {
+                <div class="novo-item" style="margin-bottom:10px; padding:10px; border:1px dashed #bbb;">
+                    <div style="margin-bottom:8px;">
+                        <label>Insumo</label><br />
+                        <select class="insumoSelect"
+                                name="NovoProduto.Itens[@i].InsumoId">
+                            <option value="">-- selecione --</option>
+                            @foreach (var ins in Model.InsumosDisponiveis)
+                            {
+                                var selected = (Model.NovoProduto.Itens[i].InsumoId.GetValueOrDefault() == ins.InsumoId);
+
+                                if (selected)
+                                {
+                                    <option value="@ins.InsumoId"
+                                            data-unidade-base="@ins.UnidadeBase"
+                                            data-grandeza="@ins.Grandeza"
+                                            selected="selected">
+                                        @ins.Nome (@ins.UnidadeBase)
+                                    </option>
+                                }
+                                else
+                                {
+                                    <option value="@ins.InsumoId"
+                                            data-unidade-base="@ins.UnidadeBase"
+                                            data-grandeza="@ins.Grandeza">
+                                        @ins.Nome (@ins.UnidadeBase)
+                                    </option>
+                                }
+                            }
+                        </select>
+                    </div>
+
+                    <div style="margin-bottom:8px;">
+                        <label>Quantidade</label><br />
+                        <input type="number" step="0.0001"
+                               name="NovoProduto.Itens[@i].Quantidade"
+                               value="@(Model.NovoProduto.Itens[i].Quantidade?.ToString() ?? "")" />
+                    </div>
+
+                    <div style="margin-bottom:8px;">
+                        <label>Unidade (da quantidade digitada)</label><br />
+                        <select class="unidadeSelect"
+                                name="NovoProduto.Itens[@i].UnidadeMedida">
+                            <!-- JS vai preencher -->
+                        </select>
+
+                        <div style="font-size:12px; opacity:.8; margin-top:4px;">
+                            O sistema converte para a unidade base do insumo ao calcular.
+                            Para itens de contagem, a unidade fica travada.
+                        </div>
+                    </div>
+
+                    <button type="button" class="btnRemoverLinha">Remover linha</button>
+                </div>
+            }
+        </div>
+
+        <button type="button" id="btnAddLinha">+ Adicionar insumo</button>
+        <button type="button" id="btnLimparNovo">Limpar rascunho</button>
+
+    </div>
+
+    <hr />
+
+    <h3>2) Quantidades (até 3)</h3>
+    <div style="margin-bottom:10px;">
+        <input type="number" step="0.01" name="Quantidades[0]" value="@(Model.Quantidades[0]?.ToString() ?? "")" placeholder="Qtd 1" />
+        <input type="number" step="0.01" name="Quantidades[1]" value="@(Model.Quantidades[1]?.ToString() ?? "")" placeholder="Qtd 2" />
+        <input type="number" step="0.01" name="Quantidades[2]" value="@(Model.Quantidades[2]?.ToString() ?? "")" placeholder="Qtd 3" />
+    </div>
+
+    <h3>3) Margens (até 3)</h3>
+    <div style="margin-bottom:10px;">
+        <input type="number" step="0.01" name="Margens[0]" value="@(Model.Margens[0]?.ToString() ?? "")" placeholder="Margem 1 (%)" />
+        <input type="number" step="0.01" name="Margens[1]" value="@(Model.Margens[1]?.ToString() ?? "")" placeholder="Margem 2 (%)" />
+        <input type="number" step="0.01" name="Margens[2]" value="@(Model.Margens[2]?.ToString() ?? "")" placeholder="Margem 3 (%)" />
+    </div>
+
+    <button type="submit" id="btnCalcular">Calcular</button>
+
+    <a asp-action="Index"
+       asp-route-modo="@Model.Modo"
+       style="margin-left:8px;">
+        Limpar tudo
+    </a>
+
+    <div style="margin-top:6px;">
+        <small id="calcularHint" style="display:block; opacity:.75;"></small>
+    </div>
+
+
+</form>
+
+<hr />
+
+@if (Model.Resultados != null && Model.Resultados.Any())
+{
+    <h3>Resultado</h3>
+
+    <table border="1" cellpadding="6" style="border-collapse:collapse; width:100%;">
+        <thead>
+            <tr>
+                <th>Produto</th>
+                <th>Qtd</th>
+                <th>Margem (%)</th>
+                <th>Custo Unit</th>
+                <th>Preço Unit</th>
+                <th>Lucro Unit</th>
+                <th>Custo Total</th>
+                <th>Preço Total</th>
+                <th>Lucro Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var r in Model.Resultados.OrderBy(x => x.MargemPercentual).ThenBy(x => x.Quantidade))
+            {
+                <tr>
+                    <td>@r.ProdutoNome</td>
+                    <td>@r.Quantidade</td>
+                    <td>@r.MargemPercentual</td>
+                    <td>@r.CustoUnitario.ToString("F2")</td>
+                    <td>@r.PrecoUnitario.ToString("F2")</td>
+                    <td>@r.LucroUnitario.ToString("F2")</td>
+                    <td>@r.CustoTotal.ToString("F2")</td>
+                    <td>@r.PrecoTotal.ToString("F2")</td>
+                    <td>@r.LucroTotal.ToString("F2")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<!-- ====== DADOS PARA JS ====== -->
+<div id="orcamento-data"
+     data-all-units='@Html.Raw(JsonSerializer.Serialize(allUnits))'
+     data-unit-to-grandeza='@Html.Raw(JsonSerializer.Serialize(unitToGrandeza))'>
+</div>
+
+<script src="~/js/orcamento.js" asp-append-version="true"></script>

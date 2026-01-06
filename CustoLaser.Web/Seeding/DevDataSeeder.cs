@@ -97,7 +97,7 @@ public static class DevDataSeeder
             await produtoService.CreateAsync(new CreateProductDto
             {
                 Nome = "Placa decorativa (seed)",
-                Descricao = "Produto seed dev",
+                Description = "Produto seed dev",
                 AlturaMm = 100,
                 LarguraMm = 80,
                 TempoCortePadraoMinutos = 12,

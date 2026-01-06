@@ -11,13 +11,13 @@ public class QuoteController : Controller
     private readonly IProdutoService _productService;
     private readonly IProdutoPrecoService _priceService;
     private readonly ISuppplyService _supplyService;
-    private readonly IParametroSistemaService _parameterService;
+    private readonly ISystemParameterService _parameterService;
 
     public QuoteController(
         IProdutoService productService,
         IProdutoPrecoService priceService,
         ISuppplyService supplyService,
-        IParametroSistemaService parameterService)
+        ISystemParameterService parameterService)
     {
         _productService = productService;
         _priceService = priceService;

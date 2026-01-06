@@ -8,12 +8,12 @@ public class ProdutoPrecoService : IProdutoPrecoService
 {
     private readonly IProdutoService _produtoService;
     private readonly IProdutoInsumoService _produtoInsumoService;
-    private readonly IParametroSistemaService _parametroSistemaService;
+    private readonly ISystemParameterService _parametroSistemaService;
 
     public ProdutoPrecoService(
         IProdutoService produtoService,
         IProdutoInsumoService produtoInsumoService,
-        IParametroSistemaService parametroSistemaService)
+        ISystemParameterService parametroSistemaService)
     {
         _produtoService = produtoService;
         _produtoInsumoService = produtoInsumoService;

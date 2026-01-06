@@ -35,14 +35,14 @@ public static class DependencyInjection
         services.AddScoped<IProdutoInsumoRepository, ProdutoInsumoRepository>();
         services.AddScoped<IMachineRepository, MaquinaRepository>();
         services.AddScoped<IQuoteRepository, QuoteRepository>();
-        services.AddScoped<IParametroSistemaRepository, ParametroSistemaRepository>();
-        services.AddScoped<ICategoriaParametroRepository, CategoriaParametroRepository>();
+        services.AddScoped<ISystemParameterRepository, SystemParameterRepository>();
+        services.AddScoped<ICategoryParameterRepository, CategoryParameterRepository>();
 
         // Services
         services.AddScoped<IProdutoService, ProdutoService>();
         services.AddScoped<IProdutoPrecoService, ProdutoPrecoService>();
-        services.AddScoped<IParametroSistemaService, ParametroSistemaService>();
-        services.AddScoped<ICategoriaParametroService, CategoriaParametroService>();
+        services.AddScoped<ISystemParameterService, SystemParameterService>();
+        services.AddScoped<ICategoryParameterService, CategoryParameterService>();
 
         // Serviços que ficam na Infra (exceção)
         services.AddScoped<IQuoteService, QuoteService>();

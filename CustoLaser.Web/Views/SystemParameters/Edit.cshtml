@@ -1,0 +1,64 @@
+﻿@model CustoLaser.Application.DTOs.Parameters.SystemParameters.UpdateSystemParameterDto;
+
+@{
+    ViewData["Title"] = "Editar parâmetro";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>Editar parâmetro</h1>
+
+<form asp-action="Edit" method="post">
+    @Html.AntiForgeryToken()
+    <div asp-validation-summary="ModelOnly" style="color:red;"></div>
+
+    <input type="hidden" asp-for="ParametroSistemaId" />
+
+    <div style="margin-bottom:10px;">
+        <label asp-for="CategoriaParametroId"></label><br />
+        <select asp-for="CategoriaParametroId" asp-items="ViewBag.Categorias"></select>
+        <span asp-validation-for="CategoriaParametroId" style="color:red;"></span>
+    </div>
+
+    <div style="margin-bottom:10px;">
+        <label asp-for="Nome"></label><br />
+        <input asp-for="Nome" />
+        <span asp-validation-for="Nome" style="color:red;"></span>
+    </div>
+
+    <div style="margin-bottom:10px;">
+        <label asp-for="TipoValor"></label><br />
+        <input asp-for="TipoValor" />
+        <span asp-validation-for="TipoValor" style="color:red;"></span>
+    </div>
+
+    <div style="margin-bottom:10px;">
+        <label asp-for="ValorDecimal"></label><br />
+        <input asp-for="ValorDecimal" type="number" step="0.01" />
+        <span asp-validation-for="ValorDecimal" style="color:red;"></span>
+    </div>
+
+    <div style="margin-bottom:10px;">
+        <label asp-for="ValorInteiro"></label><br />
+        <input asp-for="ValorInteiro" type="number" step="1" />
+        <span asp-validation-for="ValorInteiro" style="color:red;"></span>
+    </div>
+
+    <div style="margin-bottom:10px;">
+        <label asp-for="ValorTexto"></label><br />
+        <input asp-for="ValorTexto" />
+        <span asp-validation-for="ValorTexto" style="color:red;"></span>
+    </div>
+
+    <div style="margin-bottom:10px;">
+        <label asp-for="ValorBooleano"></label><br />
+        <select asp-for="ValorBooleano">
+            <option value="">(não definido)</option>
+            <option value="true">Sim</option>
+            <option value="false">Não</option>
+        </select>
+        <span asp-validation-for="ValorBooleano" style="color:red;"></span>
+    </div>
+
+    <button type="submit">Salvar</button>
+    <a asp-action="Index" style="margin-left:10px;">Cancelar</a>
+</form>

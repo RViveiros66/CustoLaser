@@ -15,8 +15,8 @@ namespace CustoLaser.Infra.Context
         public DbSet<Insumo> Insumos { get; set; } = default!;
         public DbSet<ProdutoInsumo> ProdutoInsumos { get; set; } = default!;
         public DbSet<Configuracao> Configuracoes { get; set; } = default!;
-        public DbSet<CategoriaParametro> CategoriaParametros { get; set; } = default!;
-        public DbSet<ParametroSistema> ParametrosSistema { get; set; } = default!;
+        public DbSet<CategorieParameter> CategoriaParametros { get; set; } = default!;
+        public DbSet<ParameterSystem> ParametrosSistema { get; set; } = default!;
         public DbSet<Machine> Maquinas { get; set; } = default!;
         public DbSet<Quote> Quotes { get; set; } = default!;
         public DbSet<QuoteItem> QuoteItens { get; set; } = default!;

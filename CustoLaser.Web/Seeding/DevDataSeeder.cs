@@ -38,7 +38,7 @@ public static class DevDataSeeder
 
         if (categoriaCustos is null)
         {
-            categoriaCustos = new CategoriaParametro { Nome = "Custos" };
+            categoriaCustos = new CategorieParameter { Nome = "Custos" };
             db.CategoriaParametros.Add(categoriaCustos);
             await db.SaveChangesAsync();
         }
@@ -169,7 +169,7 @@ public static class DevDataSeeder
 
         if (existe) return;
 
-        db.ParametrosSistema.Add(new ParametroSistema
+        db.ParametrosSistema.Add(new ParameterSystem
         {
             CategoriaParametroId = categoriaId,
             Chave = chave,

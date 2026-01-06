@@ -1,0 +1,50 @@
+﻿@model IEnumerable<CustoLaser.Application.DTOs.Parameters.ParameterCategories.ParameterCategoryDto>
+
+@{
+    ViewData["Title"] = "Categorias de Parâmetro";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>Categorias de Parâmetro</h1>
+
+@if (TempData["MensagemSucesso"] is string msg && !string.IsNullOrWhiteSpace(msg))
+{
+    <div style="margin:10px 0; padding:10px; border:1px solid #4caf50;">
+        @msg
+    </div>
+}
+
+<p>
+    <a asp-action="Create">Nova categoria</a>
+</p>
+
+@if (Model is null || !Model.Any())
+{
+    <p>Nenhuma categoria cadastrada.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Nome</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var c in Model)
+            {
+                <tr>
+                    <td>@c.CategoriaParametroId</td>
+                    <td>@c.Nome</td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@c.CategoriaParametroId">Editar</a> |
+                        <a asp-action="Delete" asp-route-id="@c.CategoriaParametroId">Excluir</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+

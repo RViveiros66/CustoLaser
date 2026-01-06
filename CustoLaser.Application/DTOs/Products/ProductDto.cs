@@ -8,7 +8,7 @@ namespace CustoLaser.Application.DTOs.Products
         public string Codigo { get; set; } = string.Empty;
 
         public string Nome { get; set; } = string.Empty;
-        public string? Descricao { get; set; }
+        public string? Description { get; set; }
 
         public int AlturaMm { get; set; }
         public int LarguraMm { get; set; }

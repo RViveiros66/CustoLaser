@@ -49,7 +49,7 @@ public class ProductService : IProductService
             dto.LarguraMm,
             dto.TempoCortePadraoMinutos,
             dto.MaquinaId,
-            dto.Descricao
+            dto.Description
         );
 
         await _repository.AddAsync(produto);
@@ -66,7 +66,7 @@ public class ProductService : IProductService
             dto.AlturaMm,
             dto.LarguraMm,
             dto.TempoCortePadraoMinutos,
-            dto.Descricao
+            dto.Description
         );
 
         await _repository.UpdateAsync(produto);

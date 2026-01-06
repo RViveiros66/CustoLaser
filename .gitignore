@@ -416,3 +416,8 @@ FodyWeavers.xsd
 *.msix
 *.msm
 *.msp
+
+# local scan reports
+pt-to-en-*.csv
+*-scan-report.csv
+

@@ -66,7 +66,7 @@ namespace CustoLaser.Web.Controllers
             {
                 Id = produto.Id,
                 Nome = produto.Nome,
-                Descricao = produto.Descricao,
+                Description = produto.Description,
                 AlturaMm = produto.AlturaMm,
                 LarguraMm = produto.LarguraMm,
                 TempoCortePadraoMinutos = produto.TempoCortePadraoMinutos,

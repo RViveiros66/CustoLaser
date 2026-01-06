@@ -1,7 +1,7 @@
 ﻿namespace CustoLaser.Domain.Models
 
 {
-    public class Maquina
+    public class Machine
     {
         public int Id { get; set; }
 

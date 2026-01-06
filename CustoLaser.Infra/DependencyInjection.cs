@@ -33,7 +33,7 @@ public static class DependencyInjection
         services.AddScoped<ISupplyRepository, SuppplyRepository>();
         services.AddScoped<IProdutoRepository, ProdutoRepository>();
         services.AddScoped<IProdutoInsumoRepository, ProdutoInsumoRepository>();
-        services.AddScoped<IMaquinaRepository, MaquinaRepository>();
+        services.AddScoped<IMachineRepository, MaquinaRepository>();
         services.AddScoped<IQuoteRepository, QuoteRepository>();
         services.AddScoped<IParametroSistemaRepository, ParametroSistemaRepository>();
         services.AddScoped<ICategoriaParametroRepository, CategoriaParametroRepository>();

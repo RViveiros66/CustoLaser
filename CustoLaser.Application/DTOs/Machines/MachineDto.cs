@@ -1,6 +1,6 @@
-﻿namespace CustoLaser.Application.DTOs.Maquinas;
+﻿namespace CustoLaser.Application.DTOs.Machines;
 
-public class MaquinaDto
+public class MachineDto
 {
     public int Id { get; set; }
     public string Nome { get; set; } = string.Empty;

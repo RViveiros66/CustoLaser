@@ -1,39 +1,39 @@
 ﻿using AutoMapper;
-using CustoLaser.Application.DTOs.Maquinas;
+using CustoLaser.Application.DTOs.Machines;
 using CustoLaser.Application.Interfaces;
 using CustoLaser.Domain.Interfaces.Repositories;
 using CustoLaser.Domain.Models;
 
 namespace CustoLaser.Application.Services;
 
-public class MaquinaService : IMaquinaService
+public class MachineService : IMachineService
 {
-    private readonly IMaquinaRepository _repository;
+    private readonly IMachineRepository _repository;
     private readonly IMapper _mapper;
 
-    public MaquinaService(
-        IMaquinaRepository repository,
+    public MachineService(
+        IMachineRepository repository,
         IMapper mapper)
     {
         _repository = repository;
         _mapper = mapper;
     }
 
-    public async Task<List<MaquinaDto>> GetAllAsync()
+    public async Task<List<MachineDto>> GetAllAsync()
     {
         var list = await _repository.GetAllAsync();
-        return _mapper.Map<List<MaquinaDto>>(list);
+        return _mapper.Map<List<MachineDto>>(list);
     }
 
-    public async Task<MaquinaDto?> GetByIdAsync(int id)
+    public async Task<MachineDto?> GetByIdAsync(int id)
     {
         var entity = await _repository.GetByIdAsync(id);
-        return _mapper.Map<MaquinaDto?>(entity);
+        return _mapper.Map<MachineDto?>(entity);
     }
 
-    public async Task CreateAsync(CreateMaquinaDto dto)
+    public async Task CreateAsync(CreateMachineDto dto)
     {
-        var entity = new Maquina
+        var entity = new Machine
         {
             Nome = dto.Nome
         };
@@ -41,7 +41,7 @@ public class MaquinaService : IMaquinaService
         await _repository.AddAsync(entity);
     }
 
-    public async Task UpdateAsync(int id, UpdateMaquinaDto dto)
+    public async Task UpdateAsync(int id, UpdateMachineDto dto)
     {
         var entity = await _repository.GetByIdAsync(id);
         if (entity is null)

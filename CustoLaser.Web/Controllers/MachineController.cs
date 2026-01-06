@@ -1,14 +1,14 @@
-﻿using CustoLaser.Application.DTOs.Maquinas;
+﻿using CustoLaser.Application.DTOs.Machines;
 using CustoLaser.Application.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 
 namespace CustoLaser.Web.Controllers
 {
-    public class MaquinaController : Controller
+    public class MachineController : Controller
     {
-        private readonly IMaquinaService _maquinaService;
+        private readonly IMachineService _maquinaService;
 
-        public MaquinaController(IMaquinaService maquinaService)
+        public MachineController(IMachineService maquinaService)
         {
             _maquinaService = maquinaService;
         }
@@ -28,7 +28,7 @@ namespace CustoLaser.Web.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create(CreateMaquinaDto dto)
+        public async Task<IActionResult> Create(CreateMachineDto dto)
         {
             if (!ModelState.IsValid)
                 return View(dto);
@@ -44,7 +44,7 @@ namespace CustoLaser.Web.Controllers
             if (maquina == null)
                 return NotFound();
 
-            var dto = new UpdateMaquinaDto
+            var dto = new UpdateMachineDto
             {
                 Nome = maquina.Nome,
                 Description = maquina.Description
@@ -56,7 +56,7 @@ namespace CustoLaser.Web.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, UpdateMaquinaDto dto)
+        public async Task<IActionResult> Edit(int id, UpdateMachineDto dto)
         {
             if (!ModelState.IsValid)
                 return View(dto);

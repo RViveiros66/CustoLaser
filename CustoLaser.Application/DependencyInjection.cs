@@ -13,7 +13,7 @@ public static class DependencyInjection
         services.AddScoped<ISuppplyService, SupplyService>();
         services.AddScoped<IProdutoInsumoService, ProdutoInsumoService>();
         services.AddScoped<IProdutoPrecoService, ProdutoPrecoService>();
-        services.AddScoped<IMaquinaService, MaquinaService>();
+        services.AddScoped<IMachineService, MachineService>();
         services.AddScoped<IQuoteService, QuoteService>();
 
         return services;

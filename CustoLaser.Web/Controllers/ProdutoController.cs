@@ -13,13 +13,13 @@ namespace CustoLaser.Web.Controllers
         private readonly IProdutoService _produtoService;
         private readonly ISuppplyService _insumoService;
         private readonly IProdutoInsumoService _produtoInsumoService;
-        private readonly IMaquinaService _maquinaService;
+        private readonly IMachineService _maquinaService;
 
         public ProdutoController(
             IProdutoService produtoService,
             ISuppplyService insumoService,
             IProdutoInsumoService produtoInsumoService,
-            IMaquinaService maquinaService)
+            IMachineService maquinaService)
         {
             _produtoService = produtoService;
             _insumoService = insumoService;

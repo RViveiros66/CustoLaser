@@ -78,7 +78,7 @@ public static class DevDataSeeder
         var maquina = await db.Maquinas.FirstOrDefaultAsync();
         if (maquina is null)
         {
-            maquina = new Maquina
+            maquina = new Machine
             {
                 Nome = "Máquina padrão (seed)"
             };

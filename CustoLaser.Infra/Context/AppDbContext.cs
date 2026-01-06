@@ -17,7 +17,7 @@ namespace CustoLaser.Infra.Context
         public DbSet<Configuracao> Configuracoes { get; set; } = default!;
         public DbSet<CategoriaParametro> CategoriaParametros { get; set; } = default!;
         public DbSet<ParametroSistema> ParametrosSistema { get; set; } = default!;
-        public DbSet<Maquina> Maquinas { get; set; } = default!;
+        public DbSet<Machine> Maquinas { get; set; } = default!;
         public DbSet<Quote> Quotes { get; set; } = default!;
         public DbSet<QuoteItem> QuoteItens { get; set; } = default!;
 
@@ -28,7 +28,7 @@ namespace CustoLaser.Infra.Context
             modelBuilder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly);
 
             // Mapeamento específico de Maquina
-            modelBuilder.Entity<Maquina>(entity =>
+            modelBuilder.Entity<Machine>(entity =>
             {
                 entity.ToTable("Maquinas");
 

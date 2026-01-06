@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CustoLaser.Infra.Repositories
 {
-    public class MaquinaRepository : IMaquinaRepository
+    public class MaquinaRepository : IMachineRepository
     {
         private readonly AppDbContext _context;
 
@@ -15,23 +15,23 @@ namespace CustoLaser.Infra.Repositories
             _context = context;
         }
 
-        public async Task<List<Maquina>> GetAllAsync()
+        public async Task<List<Machine>> GetAllAsync()
         {
             return await _context.Maquinas.ToListAsync();
         }
 
-        public async Task<Maquina?> GetByIdAsync(int id)
+        public async Task<Machine?> GetByIdAsync(int id)
         {
             return await _context.Maquinas.FindAsync(id);
         }
 
-        public async Task AddAsync(Maquina maquina)
+        public async Task AddAsync(Machine maquina)
         {
             await _context.Maquinas.AddAsync(maquina);
             await _context.SaveChangesAsync();
         }
 
-        public async Task UpdateAsync(Maquina maquina)
+        public async Task UpdateAsync(Machine maquina)
         {
             _context.Maquinas.Update(maquina);
             await _context.SaveChangesAsync();

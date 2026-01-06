@@ -10,7 +10,7 @@ public class Produto : Entity
     public decimal TempoCortePadraoMinutos { get; private set; }
     public decimal? UltimoPrecoVenda { get; private set; }
     public int MaquinaId { get; private set; }
-    public Maquina Maquina { get; private set; } = null!;
+    public Machine Maquina { get; private set; } = null!;
 
     private readonly List<ProdutoInsumo> _insumos = new();
     public IReadOnlyCollection<ProdutoInsumo> Insumos => _insumos.AsReadOnly();

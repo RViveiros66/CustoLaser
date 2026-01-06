@@ -1,9 +1,9 @@
 ﻿using CustoLaser.Domain.Enums;
 using System.ComponentModel.DataAnnotations;
 
-namespace CustoLaser.Application.DTOs.Insumos;
+namespace CustoLaser.Application.DTOs.Supplies;
 
-public class CreateInsumoDto
+public class CreateSupplyDto
 {
     public string Nome { get; set; } = string.Empty;
     [Required]

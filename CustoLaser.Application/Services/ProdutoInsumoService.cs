@@ -11,13 +11,13 @@ public class ProdutoInsumoService : IProdutoInsumoService
 {
     private readonly IProdutoInsumoRepository _produtoInsumoRepository;
     private readonly IProdutoRepository _produtoRepository;
-    private readonly IInsumoRepository _insumoRepository;
+    private readonly ISupplyRepository _insumoRepository;
     private readonly IMapper _mapper;
 
     public ProdutoInsumoService(
         IProdutoInsumoRepository produtoInsumoRepository,
         IProdutoRepository produtoRepository,
-        IInsumoRepository insumoRepository,
+        ISupplyRepository insumoRepository,
         IMapper mapper)
     {
         _produtoInsumoRepository = produtoInsumoRepository;

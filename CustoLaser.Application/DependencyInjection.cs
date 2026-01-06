@@ -10,7 +10,7 @@ public static class DependencyInjection
 {
     public static IServiceCollection AddApplication(this IServiceCollection services)
     {
-        services.AddScoped<IInsumoService, InsumoService>();
+        services.AddScoped<ISuppplyService, SupplyService>();
         services.AddScoped<IProdutoInsumoService, ProdutoInsumoService>();
         services.AddScoped<IProdutoPrecoService, ProdutoPrecoService>();
         services.AddScoped<IMaquinaService, MaquinaService>();

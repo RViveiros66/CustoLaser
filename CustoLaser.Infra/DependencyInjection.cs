@@ -30,7 +30,7 @@ public static class DependencyInjection
         services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
 
         // Repositórios
-        services.AddScoped<IInsumoRepository, InsumoRepository>();
+        services.AddScoped<ISupplyRepository, SuppplyRepository>();
         services.AddScoped<IProdutoRepository, ProdutoRepository>();
         services.AddScoped<IProdutoInsumoRepository, ProdutoInsumoRepository>();
         services.AddScoped<IMaquinaRepository, MaquinaRepository>();

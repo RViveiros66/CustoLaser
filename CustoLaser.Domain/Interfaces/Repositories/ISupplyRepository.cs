@@ -2,7 +2,7 @@
 
 namespace CustoLaser.Domain.Interfaces.Repositories
 {
-    public interface IInsumoRepository : IRepository<Insumo>
+    public interface ISupplyRepository : IRepository<Insumo>
     {
         Task<bool> NomeJaExisteAsync(string nome);
     }

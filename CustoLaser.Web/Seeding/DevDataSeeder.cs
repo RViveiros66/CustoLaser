@@ -1,4 +1,4 @@
-﻿using CustoLaser.Application.DTOs.Insumos;
+﻿using CustoLaser.Application.DTOs.Supplies;
 using CustoLaser.Application.DTOs.ProdutoInsumos;
 using CustoLaser.Application.DTOs.Produtos;
 using CustoLaser.Application.Interfaces;
@@ -21,7 +21,7 @@ public static class DevDataSeeder
 
         var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
 
-        var insumoService = scope.ServiceProvider.GetRequiredService<IInsumoService>();
+        var insumoService = scope.ServiceProvider.GetRequiredService<ISuppplyService>();
         var produtoService = scope.ServiceProvider.GetRequiredService<IProdutoService>();
         var produtoInsumoService = scope.ServiceProvider.GetRequiredService<IProdutoInsumoService>();
 
@@ -183,7 +183,7 @@ public static class DevDataSeeder
     }
 
     private static async Task<int> EnsureInsumo(
-        IInsumoService service,
+        ISuppplyService service,
         AppDbContext db,
         string nome,
         UnidadeMedida unidade,
@@ -196,7 +196,7 @@ public static class DevDataSeeder
         if (existente is not null)
             return existente.Id;
 
-        await service.CreateAsync(new CreateInsumoDto
+        await service.CreateAsync(new CreateSupplyDto
         {
             Nome = nome,
             Tipo = TipoInsumo.Material,

@@ -5,11 +5,11 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CustoLaser.Infra.Repositories;
 
-public class InsumoRepository : IInsumoRepository
+public class SuppplyRepository : ISupplyRepository
 {
     private readonly AppDbContext _context;
 
-    public InsumoRepository(AppDbContext context)
+    public SuppplyRepository(AppDbContext context)
     {
         _context = context;
     }

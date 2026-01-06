@@ -1,14 +1,14 @@
-﻿using CustoLaser.Application.DTOs.Insumos;
+﻿using CustoLaser.Application.DTOs.Supplies;
 using CustoLaser.Application.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 
 namespace CustoLaser.Web.Controllers
 {
-    public class InsumoController : Controller
+    public class SupplyController : Controller
     {
-        private readonly IInsumoService _insumoService;
+        private readonly ISuppplyService _insumoService;
 
-        public InsumoController(IInsumoService insumoService)
+        public SupplyController(ISuppplyService insumoService)
         {
             _insumoService = insumoService;
         }
@@ -30,7 +30,7 @@ namespace CustoLaser.Web.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create(CreateInsumoDto dto)
+        public async Task<IActionResult> Create(CreateSupplyDto dto)
         {
             if (!ModelState.IsValid)
                 return View(dto);
@@ -47,7 +47,7 @@ namespace CustoLaser.Web.Controllers
             if (insumo is null)
                 return NotFound();
 
-            var dto = new UpdateInsumoDto
+            var dto = new UpdateSupplyDto
             {
                 Nome = insumo.Nome,
                 Tipo = insumo.Tipo,
@@ -63,7 +63,7 @@ namespace CustoLaser.Web.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, UpdateInsumoDto dto)
+        public async Task<IActionResult> Edit(int id, UpdateSupplyDto dto)
         {
             if (!ModelState.IsValid)
                 return View(dto);

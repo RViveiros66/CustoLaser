@@ -4,11 +4,11 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace CustoLaser.Web.Controllers;
 
-public class ProductSuppyController : Controller
+public class ProductSupplyController : Controller
 {
     private readonly IProductSupplyService _produtoInsumoService;
 
-    public ProductSuppyController(IProductSupplyService produtoInsumoService)
+    public ProductSupplyController(IProductSupplyService produtoInsumoService)
     {
         _produtoInsumoService = produtoInsumoService;
     }

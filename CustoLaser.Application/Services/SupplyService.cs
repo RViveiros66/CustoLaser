@@ -41,7 +41,7 @@ public class SupplyService : ISuppplyService
         if (exists)
             throw new InvalidOperationException("An insumo with this name already exists.");
 
-        var entity = Insumo.Criar(
+        var entity = Supply.Criar(
             dto.Nome,
             dto.Tipo,
             dto.Unidade,

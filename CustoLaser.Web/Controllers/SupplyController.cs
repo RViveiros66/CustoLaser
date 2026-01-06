@@ -57,7 +57,7 @@ namespace CustoLaser.Web.Controllers
                 Observacao = insumo.Observacao
             };
 
-            ViewBag.InsumoId = insumo.Id; // 🔥 padronizado
+            ViewBag.SupplyId = insumo.Id; // 🔥 padronizado
             return View(dto);
         }
 

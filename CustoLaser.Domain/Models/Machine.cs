@@ -13,7 +13,7 @@
 
         public bool Ativa { get; set; } = true;
 
-        public ICollection<Produto> Produtos { get; set; } = new List<Produto>();
+        public ICollection<Product> Produtos { get; set; } = new List<Product>();
     }
 }
 

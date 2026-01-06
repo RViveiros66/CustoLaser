@@ -3,7 +3,7 @@ using CustoLaser.Application.DTOs.Parameters.SystemParameters;
 using CustoLaser.Domain.Interfaces.Repositories;
 using CustoLaser.Domain.Models;
 
-namespace CustoLaser.Application.Services.Parametros;
+namespace CustoLaser.Application.Services.Parameters;
 
 public class SystemParameterService : ISystemParameterService
 {

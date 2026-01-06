@@ -11,11 +11,11 @@ namespace CustoLaser.Infra.Context
         public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) { }
 
         // DbSets
-        public DbSet<Produto> Produtos { get; set; } = default!;
-        public DbSet<Insumo> Insumos { get; set; } = default!;
-        public DbSet<ProdutoInsumo> ProdutoInsumos { get; set; } = default!;
+        public DbSet<Product> Produtos { get; set; } = default!;
+        public DbSet<Supply> Insumos { get; set; } = default!;
+        public DbSet<ProductSupply> ProdutoInsumos { get; set; } = default!;
         public DbSet<Configuracao> Configuracoes { get; set; } = default!;
-        public DbSet<CategorieParameter> CategoriaParametros { get; set; } = default!;
+        public DbSet<CategoryParameter> CategoriaParametros { get; set; } = default!;
         public DbSet<ParameterSystem> ParametrosSistema { get; set; } = default!;
         public DbSet<Machine> Maquinas { get; set; } = default!;
         public DbSet<Quote> Quotes { get; set; } = default!;
@@ -45,7 +45,7 @@ namespace CustoLaser.Infra.Context
             });
 
             // Mapeamento adicional para Produto (precisão do campo financeiro)
-            modelBuilder.Entity<Produto>(entity =>
+            modelBuilder.Entity<Product>(entity =>
             {
                 entity.Property(p => p.UltimoPrecoVenda)
                       .HasPrecision(10, 2);

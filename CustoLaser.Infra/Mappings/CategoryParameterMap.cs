@@ -4,9 +4,9 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace CustoLaser.Infra.Mappings
 {
-    public class CategoryParameterMap : IEntityTypeConfiguration<CategorieParameter>
+    public class CategoryParameterMap : IEntityTypeConfiguration<CategoryParameter>
     {
-        public void Configure(EntityTypeBuilder<CategorieParameter> builder)
+        public void Configure(EntityTypeBuilder<CategoryParameter> builder)
         {
             builder.ToTable("CategoriaParametros");
 

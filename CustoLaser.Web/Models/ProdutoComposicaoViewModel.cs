@@ -1,18 +1,18 @@
-﻿using CustoLaser.Application.DTOs.ProdutoInsumos;
+﻿using CustoLaser.Application.DTOs.ProductSupplies;
 
 namespace CustoLaser.Web.Models
 {
-    public class ProdutoComposicaoViewModel
+    public class ProductCompositionViewModel
     {
-        public int ProdutoId { get; set; }
-        public string ProdutoNome { get; set; } = string.Empty;
+        public int ProductId { get; set; }
+        public string ProductName { get; set; } = string.Empty;
 
-        public IEnumerable<ProdutoInsumoDto> Itens { get; set; } = Enumerable.Empty<ProdutoInsumoDto>();
-        public decimal CustoTotal { get; set; }
+        public IEnumerable<ProductSupplyDto> Items { get; set; } = Enumerable.Empty<ProductSupplyDto>();
+        public decimal TotalCost { get; set; }
 
-        // ✅ agora é "rico": Id, Nome, Unidade base
-        public List<InsumoOpcaoViewModel> InsumosDisponiveis { get; set; } = new();
+        // Dropdown options for supplies (rich: Id, Name, Base Unit)
+        public List<SupplyOptionViewModel> AvailableSupplies { get; set; } = new();
 
-        public CreateProdutoInsumoDto NovoItem { get; set; } = new();
+        public CreateProductSupplyDto NewItem { get; set; } = new();
     }
 }

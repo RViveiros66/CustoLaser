@@ -8,14 +8,14 @@ namespace CustoLaser.Web.Controllers;
 
 public class QuoteController : Controller
 {
-    private readonly IProdutoService _productService;
-    private readonly IProdutoPrecoService _priceService;
+    private readonly IProductService _productService;
+    private readonly IProductPriceService _priceService;
     private readonly ISuppplyService _supplyService;
     private readonly ISystemParameterService _parameterService;
 
     public QuoteController(
-        IProdutoService productService,
-        IProdutoPrecoService priceService,
+        IProductService productService,
+        IProductPriceService priceService,
         ISuppplyService supplyService,
         ISystemParameterService parameterService)
     {
@@ -177,7 +177,7 @@ public class QuoteController : Controller
 
         foreach (var item in model.NovoProduto!.Itens!)
         {
-            var supply = suppliesMap[item.InsumoId!.Value];
+            var supply = suppliesMap[item.SupplyId!.Value];
             costSupplies += item.Quantidade!.Value * supply.PrecoUnitario;
         }
 
@@ -238,16 +238,16 @@ public class QuoteController : Controller
             .ToList();
     }
 
-    private async Task<List<InsumoOpcaoViewModel>> LoadSuppliesAsync()
+    private async Task<List<SupplyOptionViewModel>> LoadSuppliesAsync()
     {
         var supplies = await _supplyService.GetAllAsync();
         return supplies
-            .Select(i => new InsumoOpcaoViewModel
+            .Select(i => new SupplyOptionViewModel
             {
-                InsumoId = i.Id,
-                Nome = i.Nome,
-                UnidadeBase = i.Unidade,
-                Grandeza = UnidadeMedidaHelper.ObterGrandeza(i.Unidade)
+                SupplyId = i.Id,
+                Name = i.Nome,
+                BaseUnit = i.Unidade,
+                MeasurementDimension = UnidadeMedidaHelper.ObterGrandeza(i.Unidade)
             })
             .ToList();
     }

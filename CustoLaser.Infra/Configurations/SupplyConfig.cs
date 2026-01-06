@@ -4,9 +4,9 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace CustoLaser.Infra.Configurations
 {
-    public class SupplyConfig : IEntityTypeConfiguration<Insumo>
+    public class SupplyConfig : IEntityTypeConfiguration<Supply>
     {
-        public void Configure(EntityTypeBuilder<Insumo> builder)
+        public void Configure(EntityTypeBuilder<Supply> builder)
         {
             // Tabela
             builder.ToTable("Insumos");
@@ -46,7 +46,7 @@ namespace CustoLaser.Infra.Configurations
             // Relacionamento com ProdutoInsumo (coleção com backing field)
             builder.HasMany(i => i.ProdutoInsumos)
                 .WithOne(pi => pi.Insumo)
-                .HasForeignKey(pi => pi.InsumoId)
+                .HasForeignKey(pi => pi.SupplyId)
                 .OnDelete(DeleteBehavior.Restrict);
         }
     }

@@ -2,7 +2,7 @@
 
 namespace CustoLaser.Domain.Interfaces.Repositories
 {
-    public interface ICategoryParameterRepository : IRepository<CategorieParameter>
+    public interface ICategoryParameterRepository : IRepository<CategoryParameter>
     {
 
     }

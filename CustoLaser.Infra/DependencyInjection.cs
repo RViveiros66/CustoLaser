@@ -1,14 +1,13 @@
-﻿using AutoMapper;
-using CustoLaser.Application.Interfaces;
+﻿using CustoLaser.Application.Interfaces;
 using CustoLaser.Application.Interfaces.Quotes;
 using CustoLaser.Application.Services;
+using CustoLaser.Application.Services.Parameters;
 using CustoLaser.Application.Services.Quotes;
-using CustoLaser.Application.Services.Parametros;
 using CustoLaser.Domain.Interfaces.Repositories;
 using CustoLaser.Infra.Context;
 using CustoLaser.Infra.Repositories;
+using CustoLaser.Infra.Repositories.Parameters;
 using CustoLaser.Infra.Repositories.Quotes;
-using CustoLaser.Infra.Repositories.Parametros;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -31,16 +30,16 @@ public static class DependencyInjection
 
         // Repositórios
         services.AddScoped<ISupplyRepository, SuppplyRepository>();
-        services.AddScoped<IProdutoRepository, ProdutoRepository>();
-        services.AddScoped<IProdutoInsumoRepository, ProdutoInsumoRepository>();
-        services.AddScoped<IMachineRepository, MaquinaRepository>();
+        services.AddScoped<IProductRepository, ProductRepository>();
+        services.AddScoped<IProductSupplyRepository, ProductSupplyRepository>();
+        services.AddScoped<IMachineRepository, MachineRepository>();
         services.AddScoped<IQuoteRepository, QuoteRepository>();
         services.AddScoped<ISystemParameterRepository, SystemParameterRepository>();
         services.AddScoped<ICategoryParameterRepository, CategoryParameterRepository>();
 
         // Services
-        services.AddScoped<IProdutoService, ProdutoService>();
-        services.AddScoped<IProdutoPrecoService, ProdutoPrecoService>();
+        services.AddScoped<IProductService, ProductService>();
+        services.AddScoped<IProductPriceService, ProductPriceService>();
         services.AddScoped<ISystemParameterService, SystemParameterService>();
         services.AddScoped<ICategoryParameterService, CategoryParameterService>();
 

@@ -11,8 +11,8 @@ public static class DependencyInjection
     public static IServiceCollection AddApplication(this IServiceCollection services)
     {
         services.AddScoped<ISuppplyService, SupplyService>();
-        services.AddScoped<IProdutoInsumoService, ProdutoInsumoService>();
-        services.AddScoped<IProdutoPrecoService, ProdutoPrecoService>();
+        services.AddScoped<IProductSupplyService, ProductSupplyService>();
+        services.AddScoped<IProductPriceService, ProductPriceService>();
         services.AddScoped<IMachineService, MachineService>();
         services.AddScoped<IQuoteService, QuoteService>();
 

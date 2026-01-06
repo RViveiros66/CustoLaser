@@ -10,7 +10,7 @@ namespace CustoLaser.Domain.Models
 
         // FK para categoria
         public int CategoriaParametroId { get; set; }
-        public CategorieParameter? CategoriaParametro { get; set; }
+        public CategoryParameter? CategoriaParametro { get; set; }
 
         // Identificação
         public string Chave { get; set; } = string.Empty;

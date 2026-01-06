@@ -192,7 +192,7 @@ namespace CustoLaser.Infra.Migrations.Initial
                         .HasColumnType("datetime2")
                         .HasDefaultValueSql("GETDATE()");
 
-                    b.Property<int>("InsumoId")
+                    b.Property<int>("SupplyId")
                         .HasColumnType("int");
 
                     b.Property<int>("ProdutoId")
@@ -204,9 +204,9 @@ namespace CustoLaser.Infra.Migrations.Initial
 
                     b.HasKey("Id");
 
-                    b.HasIndex("InsumoId");
+                    b.HasIndex("SupplyId");
 
-                    b.HasIndex("ProdutoId", "InsumoId");
+                    b.HasIndex("ProductId", "SupplyId");
 
                     b.ToTable("ProdutosInsumos", (string)null);
                 });
@@ -519,14 +519,14 @@ namespace CustoLaser.Infra.Migrations.Initial
             modelBuilder.Entity("CustoLaser.Domain.Models.ProdutoInsumo", b =>
                 {
                     b.HasOne("Insumo", "Insumo")
-                        .WithMany("ProdutoInsumos")
-                        .HasForeignKey("InsumoId")
+                        .WithMany("ProductSupplies")
+                        .HasForeignKey("SupplyId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("Produto", "Produto")
                         .WithMany("Insumos")
-                        .HasForeignKey("ProdutoId")
+                        .HasForeignKey("ProductId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 

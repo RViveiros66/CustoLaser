@@ -30,7 +30,7 @@ public class CategoryParameterService : ICategoryParameterService
 
     public async Task CreateAsync(CreateParameterCategoryDto dto)
     {
-        var entity = _mapper.Map<CategorieParameter>(dto);
+        var entity = _mapper.Map<CategoryParameter>(dto);
         await _repository.AddAsync(entity);
     }
 

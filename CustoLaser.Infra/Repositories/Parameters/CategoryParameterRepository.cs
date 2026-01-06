@@ -12,20 +12,20 @@ public class CategoryParameterRepository : ICategoryParameterRepository
         _context = context;
     }
 
-    public async Task<List<CategorieParameter>> GetAllAsync()
+    public async Task<List<CategoryParameter>> GetAllAsync()
         => await _context.CategoriaParametros.ToListAsync();
 
-    public async Task<CategorieParameter?> GetByIdAsync(int id)
+    public async Task<CategoryParameter?> GetByIdAsync(int id)
         => await _context.CategoriaParametros.FindAsync(id);
 
-    public async Task<CategorieParameter> AddAsync(CategorieParameter entity)
+    public async Task<CategoryParameter> AddAsync(CategoryParameter entity)
     {
         await _context.CategoriaParametros.AddAsync(entity);
         await _context.SaveChangesAsync();
         return entity;
     }
 
-    public async Task<CategorieParameter> UpdateAsync(CategorieParameter entity)
+    public async Task<CategoryParameter> UpdateAsync(CategoryParameter entity)
     {
         _context.CategoriaParametros.Update(entity);
         await _context.SaveChangesAsync();

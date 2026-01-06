@@ -184,7 +184,7 @@
             div.innerHTML = `
         <div style="margin-bottom:8px;">
           <label>Insumo</label><br />
-          <select class="insumoSelect" name="NovoProduto.Itens[${idx}].InsumoId">
+          <select class="insumoSelect" name="NovoProduto.Itens[${idx}].SupplyId">
             <option value="">-- selecione --</option>
             ${buildInsumoOptions()}
           </select>
@@ -303,7 +303,7 @@
         let hasValidLine = false;
 
         for (const row of rows) {
-            const selInsumo = row.querySelector('select[name*=".InsumoId"]');
+            const selInsumo = row.querySelector('select[name*=".SupplyId"]');
             const inpQtd = row.querySelector('input[name*=".Quantidade"]');
             const selUn = row.querySelector('select[name*=".UnidadeMedida"]');
 

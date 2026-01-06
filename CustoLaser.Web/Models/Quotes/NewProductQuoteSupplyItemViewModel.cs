@@ -7,7 +7,7 @@ namespace CustoLaser.Web.Models.Quotes
     {
         [Required(ErrorMessage = "Selecione um insumo.")]
         [Range(1, int.MaxValue, ErrorMessage = "Selecione um insumo válido.")]
-        public int? InsumoId { get; set; }
+        public int? SupplyId { get; set; }
 
         [Required(ErrorMessage = "Informe a quantidade.")]
         [Range(0.0000001, double.MaxValue, ErrorMessage = "A quantidade deve ser maior que zero.")]

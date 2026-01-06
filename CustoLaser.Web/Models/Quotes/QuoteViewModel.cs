@@ -15,7 +15,7 @@ namespace CustoLaser.Web.Models.Quotes
         public List<QuoteProductOptionViewModel> Produtos { get; set; } = new();
 
         // ✅ NOVO: dropdown para Produto Novo
-        public List<InsumoOpcaoViewModel> InsumosDisponiveis { get; set; } = new();
+        public List<SupplyOptionViewModel> InsumosDisponiveis { get; set; } = new();
 
         // Produto novo (rascunho)
         public NewProductQuoteViewModel NovoProduto { get; set; } = new();

@@ -14,24 +14,24 @@ public class SuppplyRepository : ISupplyRepository
         _context = context;
     }
 
-    public async Task<List<Insumo>> GetAllAsync()
+    public async Task<List<Supply>> GetAllAsync()
     {
         return await _context.Insumos.ToListAsync();
     }
 
-    public async Task<Insumo?> GetByIdAsync(int id)
+    public async Task<Supply?> GetByIdAsync(int id)
     {
         return await _context.Insumos.FindAsync(id);
     }
 
-    public async Task<Insumo> AddAsync(Insumo entity)
+    public async Task<Supply> AddAsync(Supply entity)
     {
         _context.Insumos.Add(entity);
         await _context.SaveChangesAsync();
         return entity;
     }
 
-    public async Task<Insumo> UpdateAsync(Insumo entity)
+    public async Task<Supply> UpdateAsync(Supply entity)
     {
         _context.Insumos.Update(entity);
         await _context.SaveChangesAsync();

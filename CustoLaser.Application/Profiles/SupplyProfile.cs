@@ -5,9 +5,9 @@ public class SupplyProfile : Profile
 {
     public SupplyProfile()
     {
-        CreateMap<Insumo, SupplyDto>();
-        CreateMap<CreateSupplyDto, Insumo>();
-        CreateMap<UpdateSupplyDto, Insumo>();
+        CreateMap<Supply, SupplyDto>();
+        CreateMap<CreateSupplyDto, Supply>();
+        CreateMap<UpdateSupplyDto, Supply>();
     }
 }
 

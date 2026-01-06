@@ -3,7 +3,7 @@ using CustoLaser.Domain.Models;
 using CustoLaser.Infra.Context;
 using Microsoft.EntityFrameworkCore;
 
-namespace CustoLaser.Infra.Repositories.Parametros;
+namespace CustoLaser.Infra.Repositories.Parameters;
 
 public class SystemParameterRepository : ISystemParameterRepository
 {

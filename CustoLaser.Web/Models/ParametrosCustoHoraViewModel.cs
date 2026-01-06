@@ -1,4 +1,4 @@
-﻿namespace CustoLaser.Web.Models.Parametros
+﻿namespace CustoLaser.Web.Models.Parameters
 {
     public class ParametrosCustoHoraViewModel
     {

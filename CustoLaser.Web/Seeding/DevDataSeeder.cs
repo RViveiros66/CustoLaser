@@ -1,6 +1,6 @@
 ﻿using CustoLaser.Application.DTOs.Supplies;
-using CustoLaser.Application.DTOs.ProdutoInsumos;
-using CustoLaser.Application.DTOs.Produtos;
+using CustoLaser.Application.DTOs.ProductSupplies;
+using CustoLaser.Application.DTOs.Products;
 using CustoLaser.Application.Interfaces;
 using CustoLaser.Domain.Common;
 using CustoLaser.Domain.Enums;
@@ -22,8 +22,8 @@ public static class DevDataSeeder
         var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
 
         var insumoService = scope.ServiceProvider.GetRequiredService<ISuppplyService>();
-        var produtoService = scope.ServiceProvider.GetRequiredService<IProdutoService>();
-        var produtoInsumoService = scope.ServiceProvider.GetRequiredService<IProdutoInsumoService>();
+        var produtoService = scope.ServiceProvider.GetRequiredService<IProductService>();
+        var produtoInsumoService = scope.ServiceProvider.GetRequiredService<IProductSupplyService>();
 
         // =========================================================
         // 0) ADMIN (IDENTITY)
@@ -38,7 +38,7 @@ public static class DevDataSeeder
 
         if (categoriaCustos is null)
         {
-            categoriaCustos = new CategorieParameter { Nome = "Custos" };
+            categoriaCustos = new CategoryParameter { Nome = "Custos" };
             db.CategoriaParametros.Add(categoriaCustos);
             await db.SaveChangesAsync();
         }
@@ -94,7 +94,7 @@ public static class DevDataSeeder
 
         if (produto is null)
         {
-            await produtoService.CreateAsync(new CreateProdutoDto
+            await produtoService.CreateAsync(new CreateProductDto
             {
                 Nome = "Placa decorativa (seed)",
                 Descricao = "Produto seed dev",
@@ -215,22 +215,22 @@ public static class DevDataSeeder
 
     private static async Task EnsureProdutoInsumo(
         AppDbContext db,
-        IProdutoInsumoService service,
+        IProductSupplyService service,
         int produtoId,
         int insumoId,
         decimal quantidade,
         UnidadeMedida unidade)
     {
         var existe = await db.ProdutoInsumos.AnyAsync(pi =>
-            pi.ProdutoId == produtoId &&
-            pi.InsumoId == insumoId);
+            pi.ProductId == produtoId &&
+            pi.SupplyId == insumoId);
 
         if (existe) return;
 
-        await service.CreateAsync(new CreateProdutoInsumoDto
+        await service.CreateAsync(new CreateProductSupplyDto
         {
-            ProdutoId = produtoId,
-            InsumoId = insumoId,
+            ProductId = produtoId,
+            SupplyId = insumoId,
             Quantidade = quantidade,
             UnidadeMedida = unidade
         });

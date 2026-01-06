@@ -9,7 +9,7 @@ namespace CustoLaser.Domain.Entities
         public Quote Quote { get; private set; } = null!;
 
         public int ProdutoId { get; private set; }
-        public Produto Produto { get; private set; } = null!;
+        public Product Produto { get; private set; } = null!;
 
         public decimal Quantidade { get; private set; }
         public decimal CustoUnitario { get; private set; }

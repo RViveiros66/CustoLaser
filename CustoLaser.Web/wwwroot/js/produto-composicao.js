@@ -5,7 +5,7 @@
     const allUnits = JSON.parse(dataEl.dataset.allUnits || "[]");
     const unitToGrandeza = JSON.parse(dataEl.dataset.unitToGrandeza || "{}");
 
-    const insumoSelect = document.getElementById("InsumoId");
+    const insumoSelect = document.getElementById("SupplyId");
     const unidadeSelect = document.getElementById("UnidadeMedidaCreate");
     if (!insumoSelect || !unidadeSelect) return;
 

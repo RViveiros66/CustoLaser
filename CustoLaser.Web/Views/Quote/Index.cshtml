@@ -130,10 +130,10 @@
             <option value="">-- select --</option>
             @foreach (var ins in Model.InsumosDisponiveis)
             {
-                <option value="@ins.InsumoId"
-                        data-unidade-base="@ins.UnidadeBase"
-                        data-grandeza="@ins.Grandeza">
-                    @ins.Nome (@ins.UnidadeBase)
+                <option value="@ins.SupplyId"
+                        data-unidade-base="@ins.BaseUnit"
+                        data-grandeza="@ins.MeasurementDimension">
+                    @ins.Name (@ins.BaseUnit)
                 </option>
             }
         </select>
@@ -156,27 +156,27 @@
                     <div style="margin-bottom:8px;">
                         <label>Supply</label><br />
                         <select class="insumoSelect"
-                                name="NovoProduto.Itens[@i].InsumoId">
+                                name="NovoProduto.Itens[@i].SupplyId">
                             <option value="">-- select --</option>
                             @foreach (var ins in Model.InsumosDisponiveis)
                             {
-                                var selected = (Model.NovoProduto.Itens[i].InsumoId.GetValueOrDefault() == ins.InsumoId);
+                                var selected = (Model.NovoProduto.Itens[i].SupplyId.GetValueOrDefault() == ins.SupplyId);
 
                                 if (selected)
                                 {
-                                    <option value="@ins.InsumoId"
-                                            data-unidade-base="@ins.UnidadeBase"
-                                            data-grandeza="@ins.Grandeza"
+                                    <option value="@ins.SupplyId"
+                                            data-unidade-base="@ins.BaseUnit"
+                                            data-grandeza="@ins.MeasurementDimension"
                                             selected="selected">
-                                        @ins.Nome (@ins.UnidadeBase)
+                                        @ins.Name (@ins.BaseUnit)
                                     </option>
                                 }
                                 else
                                 {
-                                    <option value="@ins.InsumoId"
-                                            data-unidade-base="@ins.UnidadeBase"
-                                            data-grandeza="@ins.Grandeza">
-                                        @ins.Nome (@ins.UnidadeBase)
+                                    <option value="@ins.SupplyId"
+                                            data-unidade-base="@ins.BaseUnit"
+                                            data-grandeza="@ins.MeasurementDimension">
+                                        @ins.Name (@ins.BaseUnit)
                                     </option>
                                 }
                             }
